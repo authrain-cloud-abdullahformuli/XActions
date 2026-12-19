@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio — Free X/Twitter Script | XActions</title>
+  <meta name="description" content="Browser console script for analyzing account analytics and content performance. Free X/Twitter browser script, no API key needed.">
+  <meta name="keywords" content="xactions, twitter automation, x automation, browser script, devtools console, free, open source, creator, studio, business">
+  <meta name="author" content="Abdullah Formuli">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Creator Studio — XActions">
+  <meta property="og:description" content="Browser console script for analyzing account analytics and content performance. Free X/Twitter browser script, no API key needed.">
+  <meta property="og:url" content="https://xactions.app/scripts/creator-studio">
+  <meta property="og:site_name" content="XActions">
+  <meta property="og:image" content="https://xactions.app/og-run.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@authrain">
+  <meta name="twitter:title" content="Creator Studio — XActions">
+  <meta name="twitter:description" content="Browser console script for analyzing account analytics and content performance. Free X/Twitter browser script, no API key needed.">
+  <meta name="twitter:image" content="https://xactions.app/og-run.png">
+
+  <link rel="canonical" href="https://xactions.app/scripts/creator-studio">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Creator Studio — Free X/Twitter Script | XActions",
+    "description": "Browser console script for analyzing account analytics and content performance. Free X/Twitter browser script, no API key needed.",
+    "url": "https://xactions.app/scripts/creator-studio",
+    "author": { "@type": "Person", "name": "Abdullah Formuli", "url": "https://github.com/authrain-cloud-abdullahformuli" },
+    "publisher": { "@type": "Organization", "name": "XActions", "url": "https://xactions.app" },
+    "datePublished": "2026-03-30",
+    "dateModified": "2026-03-30",
+    "articleSection": "Business",
+    "keywords": "xactions, twitter automation, x automation, browser script, devtools console, free, open source, creator, studio, business"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xactions.app" },
+      { "@type": "ListItem", "position": 2, "name": "Scripts", "item": "https://xactions.app/scripts" },
+      { "@type": "ListItem", "position": 3, "name": "Business", "item": "https://xactions.app/scripts#business" },
+      { "@type": "ListItem", "position": 4, "name": "Creator Studio", "item": "https://xactions.app/scripts/creator-studio" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    .article { padding: 24px 20px; }
+    .article h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .article h2 { font-size: 1.375rem; font-weight: 700; margin: 32px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .article h3 { font-size: 1.125rem; font-weight: 600; margin: 24px 0 8px; color: var(--accent); }
+    .article p { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 16px; }
+    .article a { color: var(--accent); text-decoration: none; }
+    .article a:hover { text-decoration: underline; }
+    .article strong { color: var(--text-primary); }
+    .article code { background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: 'Monaco','Menlo','Consolas', monospace; font-size: 0.875rem; color: var(--accent); }
+    .article p, .article li, .article td, .article :not(pre) > code { overflow-wrap: anywhere; }
+    .article pre { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; margin: 16px 0; }
+    .article pre code { background: none; padding: 0; color: var(--text-primary); font-size: 0.8125rem; display: block; }
+    .article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.875rem; }
+    .article th { background: var(--bg-secondary); padding: 10px 12px; text-align: left; border: 1px solid var(--border); font-weight: 600; }
+    .article td { padding: 10px 12px; border: 1px solid var(--border); color: var(--text-secondary); }
+    .cat-badge { display: inline-block; background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; margin-bottom: 16px; }
+    .meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.8125rem; color: var(--text-secondary); }
+    .meta-row span { display: flex; align-items: center; gap: 4px; }
+    .usage-steps { margin-left: 24px; margin-bottom: 16px; }
+    .usage-steps li { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 8px; padding-left: 4px; }
+    .warning-box { background: rgba(244, 33, 46, 0.1); border: 1px solid var(--error); border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .warning-box p { color: var(--error); margin: 0; font-size: 0.875rem; }
+    .controls-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .controls-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .code-block { position: relative; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--bg-tertiary); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 0.75rem; z-index: 10; transition: all .2s; }
+    .copy-btn:hover { background: var(--accent); color: #fff; }
+    .full-code { margin-top: 32px; }
+    .full-code pre { max-height: 600px; overflow-y: auto; }
+    .cta-box { background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin: 32px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary); }
+    .cta-box p { color: var(--text-secondary); margin-bottom: 16px; }
+    .cta-box a { display: inline-block; padding: 12px 24px; background: var(--accent); color: #fff; border-radius: 9999px; text-decoration: none; font-weight: 700; transition: background .2s; }
+    .cta-box a:hover { background: var(--accent-hover); }
+    .sidebar-right { width: 350px; padding: 16px 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sidebar-card { background: var(--bg-secondary); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .sidebar-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .sidebar-card a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; padding: 6px 0; border-bottom: 1px solid var(--border); transition: color .2s; }
+    .sidebar-card a:last-child { border-bottom: none; }
+    .sidebar-card a:hover { color: var(--accent); }
+    .breadcrumb { font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .source-badge { display: inline-block; background: var(--bg-tertiary); color: var(--text-secondary); padding: 2px 8px; border-radius: 6px; font-size: 0.6875rem; margin-left: 8px; }
+    @media (max-width: 1024px) { .sidebar-right { display: none; } }
+    @media (max-width: 768px) {
+      /* A wide table scrolls inside its own box instead of widening the page. */
+      .article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .article pre { font-size: 0.75rem; }
+      .meta-row { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar-left" aria-label="Main navigation"></aside>
+    <script src="/js/sidebar.js"></script>
+
+    <main class="main-content" id="main-content">
+      <header class="main-header">
+        <h1>🎨 Creator Studio</h1>
+        <div class="breadcrumb">
+          <a href="/">Home</a> › <a href="/scripts">Scripts</a> › <a href="/scripts#business">Business</a> › Creator Studio
+        </div>
+      </header>
+
+      <article class="article">
+        <span class="cat-badge">Business</span>
+        <span class="source-badge">scripts</span>
+
+        <div class="meta-row">
+          
+          
+          <span>200 lines</span>
+          <span>by Abdullah Formuli</span>
+        </div>
+
+        <p>Browser console script for analyzing account analytics and content performance</p>
+
+        
+
+        <h2>How to Use</h2>
+        <ol class="usage-steps">
+        <li>Navigate to <a href="https://x.com" rel="noopener">x.com</a> and log in</li>
+        <li>Open DevTools Console (F12 or Cmd+Option+I)</li>
+        
+        <li>Paste the script below and press Enter</li>
+      </ol>
+        
+
+        
+        
+        <section class="config-code">
+        <h2>Default Configuration</h2>
+        <div class="code-block">
+          <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.querySelector('code').textContent).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+          <pre><code>const CONFIG = {
+    maxPosts: 30,
+    scrollDelay: 1500,
+    exportResults: true,
+  };</code></pre>
+        </div>
+      </section>
+
+        <section class="full-code">
+          <h2>Full Script</h2>
+          <p>Copy and paste this entire script into your browser DevTools console on <a href="https://x.com" rel="noopener">x.com</a>.</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.querySelector('code').textContent).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy Script',2000)})">Copy Script</button>
+            <pre><code>// Copyright (c) 2026 Abdullah Formuli. Licensed under the Apache License, Version 2.0.
+// scripts/creatorStudio.js
+// Browser console script for analyzing account analytics and content performance
+// Paste in DevTools console on x.com/USERNAME (your profile)
+// by Abdullah Formuli
+
+(() =&gt; {
+  const sleep = (ms) =&gt; new Promise(r =&gt; setTimeout(r, ms));
+
+  // =============================================
+  // CONFIGURATION
+  // =============================================
+  const CONFIG = {
+    maxPosts: 30,
+    scrollDelay: 1500,
+    exportResults: true,
+  };
+  // =============================================
+
+  const download = (data, filename) =&gt; {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    console.log(`📥 Downloaded: ${filename}`);
+  };
+
+  const parseMetric = (text) =&gt; {
+    if (!text) return 0;
+    text = text.trim().replace(/,/g, '');
+    if (text.endsWith('K')) return Math.round(parseFloat(text) * 1000);
+    if (text.endsWith('M')) return Math.round(parseFloat(text) * 1000000);
+    return parseInt(text) || 0;
+  };
+
+  const classifyPost = (article) =&gt; {
+    if (article.querySelector('[data-testid=&quot;tweetPhoto&quot;]')) return 'image';
+    if (article.querySelector('video')) return 'video';
+    if (article.querySelector('[data-testid=&quot;card.wrapper&quot;]')) return 'link';
+    if (article.querySelector('[data-testid=&quot;TextPoll&quot;]')) return 'poll';
+    return 'text';
+  };
+
+  const run = async () =&gt; {
+    console.log('🎨 Creator Studio — Account Analytics');
+    console.log('━'.repeat(50));
+
+    // Extract profile stats
+    const profileStats = (() =&gt; {
+      const followersEl = document.querySelector('a[href$=&quot;/verified_followers&quot;] span, a[href$=&quot;/followers&quot;] span');
+      const followingEl = document.querySelector('a[href$=&quot;/following&quot;] span');
+      const nameEl = document.querySelector('[data-testid=&quot;UserName&quot;]');
+      return {
+        name: nameEl?.textContent?.trim() || 'Unknown',
+        followers: followersEl?.textContent?.trim() || '0',
+        following: followingEl?.textContent?.trim() || '0',
+      };
+    })();
+
+    console.log(`👤 ${profileStats.name}`);
+    console.log(`👥 Followers: ${profileStats.followers} | Following: ${profileStats.following}`);
+
+    // Collect posts
+    const posts = [];
+    const seen = new Set();
+    let scrollRounds = 0;
+    const maxRounds = Math.ceil(CONFIG.maxPosts / 3) + 2;
+
+    while (posts.length &lt; CONFIG.maxPosts &amp;&amp; scrollRounds &lt; maxRounds) {
+      const articles = document.querySelectorAll('article[data-testid=&quot;tweet&quot;]');
+
+      for (const article of articles) {
+        if (posts.length &gt;= CONFIG.maxPosts) break;
+
+        const linkEl = article.querySelector('a[href*=&quot;/status/&quot;]');
+        const href = linkEl?.href || '';
+        if (!href || seen.has(href)) continue;
+        seen.add(href);
+
+        const timeEl = article.querySelector('time');
+        const datetime = timeEl?.getAttribute('datetime') || '';
+        const tweetText = article.querySelector('[data-testid=&quot;tweetText&quot;]')?.textContent?.trim() || '';
+
+        const likes = parseMetric(article.querySelector('[data-testid=&quot;like&quot;] span')?.textContent);
+        const reposts = parseMetric(article.querySelector('[data-testid=&quot;retweet&quot;] span')?.textContent);
+        const replies = parseMetric(article.querySelector('[data-testid=&quot;reply&quot;] span')?.textContent);
+        const bookmarks = parseMetric(article.querySelector('[data-testid=&quot;bookmark&quot;] span')?.textContent);
+        const views = parseMetric(article.querySelector('a[href*=&quot;/analytics&quot;] span')?.textContent);
+
+        const type = classifyPost(article);
+        const totalEngagement = likes + reposts + replies + bookmarks;
+        const engagementRate = views &gt; 0 ? ((totalEngagement / views) * 100) : 0;
+
+        posts.push({
+          url: href,
+          text: tweetText.slice(0, 120),
+          datetime,
+          type,
+          likes,
+          reposts,
+          replies,
+          bookmarks,
+          views,
+          totalEngagement,
+          engagementRate,
+        });
+      }
+
+      console.log(`📜 Scroll ${scrollRounds + 1}: ${posts.length}/${CONFIG.maxPosts} posts collected`);
+      window.scrollTo(0, document.body.scrollHeight);
+      await sleep(CONFIG.scrollDelay);
+      scrollRounds++;
+    }
+
+    if (posts.length === 0) {
+      console.error('❌ No posts found. Make sure you are on a profile page with tweets.');
+      return;
+    }
+
+    console.log(`\n✅ Collected ${posts.length} posts. Analyzing...\n`);
+
+    // --- Compute Stats ---
+    const avgEngRate = posts.reduce((s, p) =&gt; s + p.engagementRate, 0) / posts.length;
+    const avgLikes = posts.reduce((s, p) =&gt; s + p.likes, 0) / posts.length;
+    const avgReposts = posts.reduce((s, p) =&gt; s + p.reposts, 0) / posts.length;
+    const avgReplies = posts.reduce((s, p) =&gt; s + p.replies, 0) / posts.length;
+    const totalViews = posts.reduce((s, p) =&gt; s + p.views, 0);
+
+    console.log('━━━ 📊 ENGAGEMENT OVERVIEW ━━━');
+    console.log(`  Avg engagement rate: ${avgEngRate.toFixed(2)}%`);
+    console.log(`  Avg likes: ${avgLikes.toFixed(1)} | Avg reposts: ${avgReposts.toFixed(1)} | Avg replies: ${avgReplies.toFixed(1)}`);
+    console.log(`  Total views across ${posts.length} posts: ${totalViews.toLocaleString()}`);
+
+    // --- Best post type ---
+    const typeMap = {};
+    for (const p of posts) {
+      if (!typeMap[p.type]) typeMap[p.type] = { count: 0, totalEng: 0, totalRate: 0 };
+      typeMap[p.type].count++;
+      typeMap[p.type].totalEng += p.totalEngagement;
+      typeMap[p.type].totalRate += p.engagementRate;
+    }
+
+    console.log('\n━━━ 🏷️ PERFORMANCE BY POST TYPE ━━━');
+    const typeEntries = Object.entries(typeMap).sort((a, b) =&gt; (b[1].totalRate / b[1].count) - (a[1].totalRate / a[1].count));
+    for (const [type, data] of typeEntries) {
+      const avg = (data.totalRate / data.count).toFixed(2);
+      const avgEng = (data.totalEng / data.count).toFixed(1);
+      const bar = '█'.repeat(Math.round(parseFloat(avg) * 5));
+      console.log(`  ${type.padEnd(8)} — ${data.count} posts, avg rate: ${avg}%, avg engagement: ${avgEng} ${bar}`);
+    }
+
+    const bestType = typeEntries[0]?.[0] || 'text';
+    console.log(`  🏆 Best performing type: ${bestType}`);
+
+    // --- Posting frequency ---
+    const dates = posts.filter(p =&gt; p.datetime).map(p =&gt; new Date(p.datetime));
+    if (dates.length &gt;= 2) {
+      dates.sort((a, b) =&gt; a - b);
+      const spanDays = (dates[dates.length - 1] - dates[0]) / 86400000;
+      const postsPerDay = spanDays &gt; 0 ? (dates.length / spanDays).toFixed(2) : dates.length;
+      console.log(`\n━━━ 📅 POSTING FREQUENCY ━━━`);
+      console.log(`  Period: ${spanDays.toFixed(0)} days`);
+      console.log(`  Rate: ~${postsPerDay} posts/day`);
+      if (postsPerDay &lt; 1) console.log('  💡 Consider posting at least 1-2x daily for growth.');
+      else if (postsPerDay &gt; 8) console.log('  💡 Very active! Focus on quality over quantity.');
+      else console.log('  ✅ Healthy posting cadence.');
+    }
+
+    // --- Top posts ---
+    const topPosts = [...posts].sort((a, b) =&gt; b.totalEngagement - a.totalEngagement).slice(0, 5);
+    console.log('\n━━━ 🔥 TOP 5 POSTS ━━━');
+    for (const p of topPosts) {
+      console.log(`  [${p.type}] ${p.totalEngagement} eng (${p.engagementRate.toFixed(2)}%) — &quot;${p.text.slice(0, 60)}...&quot;`);
+    }
+
+    // --- Growth indicator ---
+    console.log('\n━━━ 📈 GROWTH INDICATORS ━━━');
+    const growthMsg = avgEngRate &gt; 5 ? '🚀 Excellent — strong growth' : avgEngRate &gt; 2 ? '📈 Good — steady growth' : avgEngRate &gt; 0.5 ? '📊 Average — focus on top types' : '⚠️ Low — experiment more';
+    console.log(`  ${growthMsg}. Best type: &quot;${bestType}&quot; — post more of it!`);
+
+    // --- Export ---
+    if (CONFIG.exportResults) {
+      const report = {
+        profile: profileStats,
+        summary: { totalPosts: posts.length, avgEngagementRate: avgEngRate.toFixed(2) + '%', avgLikes: avgLikes.toFixed(1), totalViews, bestPostType: bestType },
+        topPosts: topPosts.map(p =&gt; ({ url: p.url, type: p.type, engagement: p.totalEngagement, rate: p.engagementRate.toFixed(2) + '%' })),
+        posts,
+        analyzedAt: new Date().toISOString(),
+      };
+      download(report, `xactions-creator-studio-${new Date().toISOString().slice(0, 10)}.json`);
+    }
+
+    console.log('\n✅ Creator Studio analysis complete.');
+  };
+
+  run();
+})();
+</code></pre>
+          </div>
+        </section>
+
+        <div class="cta-box">
+          <h3>⚡ More XActions Scripts</h3>
+          <p>Browse 300+ free browser scripts for X/Twitter automation. No API keys, no fees.</p>
+          <a href="/scripts">Browse All Scripts</a>
+        </div>
+      </article>
+    </main>
+
+    <aside class="sidebar-right">
+      <div class="sidebar-card">
+        <h3>🎨 Business</h3>
+        <a href="/scripts/ads-manager">📢 Business Ads &amp; Campaigns</a>
+<a href="/scripts/business-analytics">💼 Business Analytics</a>
+<a href="/scripts/business-tools">💼 Business Tools</a>
+<a href="/scripts/complaint-triage">📣 Complaint Triage</a>
+<a href="/scripts/hiring-board">📣 Hiring Board</a>
+<a href="/scripts/lead-finder">📣 Lead Finder</a>
+<a href="/scripts/list-cleaner">📣 List Cleaner</a>
+<a href="/scripts/list-from-search">📣 List From Search</a>
+<a href="/scripts/live-event-digest">📣 Live Event Digest</a>
+<a href="/scripts/media-studio">🖼️ Media Studio automation</a>
+      </div>
+      <div class="sidebar-card">
+        <h3>🔗 Quick Links</h3>
+        <a href="/scripts">All Scripts</a>
+        <a href="/features">Features</a>
+        <a href="/docs">Documentation</a>
+        <a href="/tutorials">Tutorials</a>
+        <a href="/mcp">MCP Server</a>
+        <a href="https://github.com/authrain-cloud-abdullahformuli/XActions" rel="noopener">GitHub</a>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

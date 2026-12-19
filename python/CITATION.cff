@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use xeepy, please cite it as below."
+type: software
+title: "xeepy"
+abstract: "Python X/Twitter automation toolkit included in XActions. AI-powered scraping, engagement, and browser automation."
+authors:
+  - family-names: "Formuli"
+    given-names: "Abdullah"
+repository-code: "https://github.com/authrain-cloud-abdullahformuli/XActions"
+url: "https://github.com/authrain-cloud-abdullahformuli/XActions"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-18"
+keywords:
+  - open-source
+  - xactions

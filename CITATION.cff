@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use XActions, please cite it as below."
+type: software
+title: "XActions"
+abstract: "X/Twitter Automation Toolkit — Scrapers, MCP server for AI agents, CLI, browser scripts. No API fees. Open source."
+authors:
+  - family-names: "Formuli"
+    given-names: "Abdullah"
+repository-code: "https://github.com/authrain-cloud-abdullahformuli/XActions"
+url: "https://github.com/authrain-cloud-abdullahformuli/XActions"
+license: Apache-2.0
+version: "5.0.0"
+date-released: "2026-12-18"
+keywords:
+  - open-source
+  - xactions

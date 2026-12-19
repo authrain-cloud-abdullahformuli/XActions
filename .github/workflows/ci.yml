@@ -1,0 +1,317 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# XActions CI — Tests + Lint on every push/PR
+# by Abdullah Formuli
+# ═══════════════════════════════════════════════════════════════════════════════
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only token: nothing here pushes, comments or publishes.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: xactions
+          POSTGRES_PASSWORD: test_password
+          POSTGRES_DB: xactions_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://xactions:test_password@localhost:5432/xactions_test?schema=public
+      JWT_SECRET: ci-test-jwt-secret-not-for-production
+      SESSION_SECRET: ci-test-session-secret
+      REDIS_HOST: localhost
+      REDIS_PORT: 6379
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # engines.node says >=22.19, so prove it on the floor and on what
+        # people actually run. A test that only ever sees 22 is a claim,
+        # not a guarantee.
+        node-version: [22, 24]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      # continue-on-error makes a failed step report success to `failure()`, so
+      # the fallback has to ask this step's own outcome instead.
+      - name: Run database migrations
+        id: migrate
+        run: npx prisma migrate deploy
+        continue-on-error: true
+
+      - name: Push schema (fallback)
+        run: npx prisma db push
+        if: steps.migrate.outcome == 'failure'
+
+      - name: Run tests
+        run: npm test
+
+      - name: Report coverage
+        if: matrix.node-version == 22
+        run: npm run test:coverage
+
+  lint:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      # The generated Prisma client carries types the checker resolves, so the
+      # error counts only match the committed baseline once it exists.
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      # A ratchet, not a clean bill: config/typecheck-baseline.json records the
+      # errors each file already had, and a file may only go down. New files
+      # must type-check outright.
+      - name: Type check
+        run: npm run typecheck
+
+  build:
+    name: Build Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Syntax check (server)
+        run: node -c api/server.js
+
+      - name: Syntax check (CLI)
+        run: node -c src/cli/index.js
+
+      - name: Syntax check (MCP)
+        run: node -c src/mcp/server.js
+
+      - name: Syntax check (examples)
+        run: for f in examples/*.js; do node -c "$f"; done
+
+      # bin/ was never syntax-checked, which is how `unfollowx` shipped for two
+      # years as a SyntaxError: a `#` shell comment on line 2 of a Node script.
+      # The check sits inside `if`, not an `&&` chain: a failing `node -c` at the
+      # end of a chain is just a false condition to `sh -e`, so it never failed.
+      - name: Syntax check (bin)
+        run: for f in bin/*; do if [ -f "$f" ] && head -1 "$f" | grep -q '^#!.*node'; then node -c "$f"; fi; done
+
+      - name: One licence, everywhere
+        run: npm run check:licenses
+
+      # The npm tarball has shipped without files the CLI imports three times
+      # (issues #9, #11, #15). Install what would actually be published and run it.
+      - name: Smoke test the published tarball
+        run: |
+          npm pack --silent
+          mkdir -p /tmp/tarball-smoke && cd /tmp/tarball-smoke
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/xactions-*.tgz
+          npx xactions --version
+          npx xactions --help >/dev/null
+          node -e "import('xactions').then(m => { if (!m.Scraper) { throw new Error('xactions main export is missing Scraper'); } console.log('package entry point resolves'); })"
+          # `ask` reads dashboard/data/ask-index.json and ask-actions.json from the
+          # install and exits 1 when they are missing. The suggested actions come
+          # from the local catalogue before any network lane is tried, so the
+          # grep holds offline too.
+          timeout 180 npx xactions ask "unfollow everyone" --no-sources > ask.out
+          grep -q 'x_unfollow_all' ask.out || { cat ask.out; echo "::error::xactions ask suggested no actions from the installed catalogue"; exit 1; }
+          # Importing the MCP entry point must load the tool list without
+          # starting the stdio server (its is-main guard compares argv[1]).
+          node -e "import('xactions/mcp').then(m => { if (!Array.isArray(m.TOOLS) || m.TOOLS.length < 100) { throw new Error('xactions/mcp exposes ' + (m.TOOLS ? m.TOOLS.length : 'no') + ' tools'); } console.log('MCP server loads with', m.TOOLS.length, 'tools'); })"
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (for ask:index acorn check)
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: '1'
+        run: npm ci --ignore-scripts
+
+      # The registry manifests (server.json, smithery.yaml, the plugin and
+      # marketplace JSON) and the ask index are published from the committed
+      # copies, so a stale one ships stale. Check them against the tree before
+      # anything is regenerated: once the generators have run, `--check` can only
+      # ever compare a file with itself.
+      - name: Registry manifests are in sync
+        run: node scripts/sync-registry.mjs --check
+
+      - name: Ask index and action catalogue are in sync
+        run: npm run ask:index:check
+
+      # Regenerate before the audit so it judges the tree as it would be
+      # generated (dead links, wrong counts, commands that do not exist)
+      # rather than reporting the same staleness a second time.
+      - name: Regenerate derived documentation artifacts
+        run: |
+          npm run ask:index
+          node scripts/sync-registry.mjs
+
+      - name: Audit documentation
+        run: npm run docs:check
+
+      # The gates above already fail on a stale artifact; this lists exactly
+      # what regeneration changed, so the fix is obvious from the log.
+      - name: Report uncommitted regeneration
+        if: always()
+        run: |
+          if ! git diff --quiet; then
+            echo "::warning::Derived docs artifacts were out of date. Run 'npm run ask:index && node scripts/sync-registry.mjs' and commit:"
+            git diff --stat
+          fi
+
+  docker:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - name: Build Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          push: false
+          tags: xactions:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # The CLI and MCP image (deploy/docker/cli.Dockerfile), both targets, on
+  # every pull request: build it, then run the same smoke test the publish
+  # workflow gates on (--version, a live guest-tier profile read, the volume's
+  # owner, MCP initialize and tools/list over stdio).
+  cli-image:
+    name: CLI image (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: cli
+            smoke-flag: ''
+          - target: browser
+            smoke-flag: --browser
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - name: Build the image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          file: deploy/docker/cli.Dockerfile
+          target: ${{ matrix.target }}
+          load: true
+          push: false
+          tags: xactions-cli:ci
+          cache-from: type=gha,scope=cli-${{ matrix.target }}
+          cache-to: type=gha,scope=cli-${{ matrix.target }},mode=max
+
+      - name: Image size
+        run: docker image ls xactions-cli:ci --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+
+      - name: Smoke test
+        env:
+          SMOKE_FLAG: ${{ matrix.smoke-flag }}
+        run: deploy/docker/smoke.sh xactions-cli:ci $SMOKE_FLAG
