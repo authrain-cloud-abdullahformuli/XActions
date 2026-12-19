@@ -1,0 +1,47 @@
+{
+  "name": "xactions-mcp",
+  "version": "5.0.0",
+  "description": "XActions MCP Server — X/Twitter automation for AI agents (Claude, Cursor, Windsurf, GPT). No API fees.",
+  "homepage": "https://xactions.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/authrain-cloud-abdullahformuli/XActions.git",
+    "directory": "packages/xactions-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/authrain-cloud-abdullahformuli/XActions/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "authrain",
+  "type": "module",
+  "bin": {
+    "xactions-mcp": "./bin.js"
+  },
+  "dependencies": {
+    "xactions": "^5.0.0"
+  },
+  "keywords": [
+    "xactions",
+    "mcp",
+    "twitter",
+    "x",
+    "ai",
+    "claude",
+    "cursor",
+    "windsurf",
+    "automation",
+    "model-context-protocol"
+  ],
+  "files": [
+    "bin.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "overrides": {
+    "zod": "^4.6.7",
+    "glob": "^14.0.6",
+    "ws@>=8.0.0 <8.23.0": "^8.23.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "name": "XActions",
+    "description": "X/Twitter automation toolkit: scrapers, CLI, browser scripts, and MCP server for AI agents with approval-gated write actions.",
+    "version": "5.0.0",
+    "publisher": "authrain-cloud-abdullahformuli",
+    "repository": "https://github.com/authrain-cloud-abdullahformuli/XActions",
+    "language": "JavaScript",
+    "topics": [
+        "xactions",
+        "mcp-server",
+        "ai-agents",
+        "automation",
+        "open-source"
+    ]
+}

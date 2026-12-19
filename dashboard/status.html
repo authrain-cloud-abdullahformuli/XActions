@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status: verified against x.com nightly | XActions</title>
+  <meta name="description" content="Which XActions features work against x.com today. Every night an automated run exercises the real read paths against the live site and publishes the result here.">
+  <meta name="keywords" content="XActions status, XActions uptime, XActions API status, XActions service health, twitter automation status">
+  <meta name="author" content="Abdullah Formuli">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="System Status — XActions">
+  <meta property="og:description" content="Which XActions features work against x.com today, verified nightly against the live site.">
+  <meta property="og:url" content="https://xactions.app/status">
+  <meta property="og:site_name" content="XActions">
+  <meta property="og:image" content="https://xactions.app/og-status.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@authrain">
+  <meta name="twitter:creator" content="@authrain">
+  <meta name="twitter:title" content="System Status — XActions">
+  <meta name="twitter:description" content="Which XActions features work against x.com today, verified nightly.">
+  <meta name="twitter:image" content="https://xactions.app/og-status.png">
+
+  <link rel="canonical" href="https://xactions.app/status">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="manifest" href="/manifest.json">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "XActions System Status",
+    "description": "Which XActions features work against x.com today, verified nightly against the live site.",
+    "url": "https://xactions.app/status"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xactions.app" },
+      { "@type": "ListItem", "position": 2, "name": "Status", "item": "https://xactions.app/status" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    .main-content { flex: 1; max-width: 700px; border-right: 1px solid var(--border); }
+    .main-header { position: sticky; top: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 16px; z-index: 100; }
+    .main-header h1 { font-size: 1.25rem; font-weight: 700; }
+
+    .overall-status {
+      text-align: center;
+      padding: 32px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .status-indicator.operational { background: rgba(0,186,124,0.1); color: var(--success); }
+    .status-indicator.degraded { background: rgba(255,173,31,0.1); color: var(--warning); }
+    .status-indicator.down { background: rgba(244,33,46,0.1); color: var(--error); }
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .status-dot.green { background: var(--success); }
+    .status-dot.yellow { background: var(--warning); }
+    .status-dot.red { background: var(--error); }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .last-checked { color: var(--text-secondary); font-size: 0.8125rem; margin-top: 8px; }
+
+    .section { padding: 24px 16px; border-bottom: 1px solid var(--border); }
+    .section-title { font-size: 1.125rem; font-weight: 800; margin-bottom: 16px; }
+
+    .service-list { display: flex; flex-direction: column; gap: 8px; }
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .service-info { display: flex; align-items: center; gap: 12px; }
+    .service-info .icon { font-size: 1.25rem; }
+    .service-name { font-weight: 600; font-size: 0.9375rem; }
+    .service-desc { color: var(--text-secondary); font-size: 0.75rem; }
+    .service-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .service-status.ok { color: var(--success); }
+    .service-status.checking { color: var(--text-secondary); }
+    .service-status.error { color: var(--error); }
+
+    .note-box {
+      background: rgba(29,155,240,0.06);
+      border: 1px solid rgba(29,155,240,0.15);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .note-box h3 { font-size: 0.9375rem; font-weight: 700; margin-bottom: 6px; }
+    .note-box p { color: var(--text-secondary); font-size: 0.875rem; margin: 0; line-height: 1.5; }
+
+    .uptime-grid {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .uptime-day {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--success);
+      transition: opacity 0.2s;
+    }
+    .uptime-day:hover { opacity: 0.7; }
+    .uptime-day.partial { background: var(--warning); }
+    .uptime-day.down { background: var(--error); }
+    .uptime-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+    .uptime-legend span { display: flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .legend-dot.ok { background: var(--success); }
+    .legend-dot.partial { background: var(--warning); }
+    .legend-dot.outage { background: var(--error); }
+
+    .status-indicator.unknown { background: var(--bg-secondary); color: var(--text-secondary); }
+    .status-dot.grey { background: var(--text-secondary); animation: none; }
+    .verified-meta { color: var(--text-secondary); font-size: 0.8125rem; margin-top: 8px; line-height: 1.6; }
+    .verified-meta a { color: var(--accent); }
+
+    .check-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .check-table caption { text-align: left; font-weight: 700; padding: 16px 0 8px; color: var(--text-secondary); font-size: 0.8125rem; }
+    .check-table th { text-align: left; font-size: 0.75rem; color: var(--text-secondary); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    .check-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .check-table .check-name { font-weight: 600; }
+    .check-table .check-feature, .check-table .check-detail { color: var(--text-secondary); font-size: 0.75rem; margin-top: 2px; overflow-wrap: anywhere; }
+    .check-table .check-ms { color: var(--text-secondary); font-size: 0.75rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .check-table details { margin-top: 6px; font-size: 0.75rem; color: var(--text-secondary); }
+    .check-table details ul { margin: 6px 0 0 16px; padding: 0; }
+    .check-table details code { font-size: 0.7rem; }
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+    .pill.pass { background: rgba(0,186,124,0.12); color: var(--success); }
+    .pill.fail { background: rgba(244,33,46,0.12); color: var(--error); }
+    .pill.limited { background: rgba(255,173,31,0.12); color: var(--warning); }
+    .pill.skipped { background: var(--bg-secondary); color: var(--text-secondary); }
+    .pill .new { margin-left: 4px; }
+    .empty-state { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.6; }
+    .empty-state code { font-size: 0.8125rem; }
+    .uptime-day.none { background: var(--bg-secondary); border: 1px solid var(--border); }
+    .legend-dot.none { background: var(--bg-secondary); border: 1px solid var(--border); }
+
+    .report-section { text-align: center; padding: 32px 16px; }
+    .report-section p { color: var(--text-secondary); margin-bottom: 16px; font-size: 0.9375rem; }
+    .report-btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      transition: all 0.2s;
+    }
+    .report-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .site-footer { border-top: 1px solid var(--border); padding: 48px 24px; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+    .footer-brand h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .footer-brand p { color: var(--text-secondary); font-size: 0.875rem; }
+    .footer-links h4 { font-size: 0.875rem; font-weight: 700; margin-bottom: 12px; }
+    .footer-links a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; padding: 4px 0; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { max-width: 1200px; margin: 24px auto 0; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { color: var(--text-secondary); font-size: 0.8125rem; }
+    .footer-bottom a { color: var(--text-secondary); }
+    .footer-bottom a:hover { color: var(--accent); }
+    @media (max-width: 768px) { .footer-content { grid-template-columns: 1fr 1fr; } }
+
+    .skip-nav { position: absolute; top: -100%; left: 16px; background: var(--accent); color: white; padding: 12px 24px; border-radius: 8px; font-weight: 700; z-index: 9999; text-decoration: none; }
+    .skip-nav:focus { top: 16px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar-left" aria-label="Main navigation"></aside>
+    <script src="/js/sidebar.js"></script>
+
+    <main class="main-content" id="main-content">
+      <header class="main-header"><h1>📡 System Status</h1></header>
+
+      <!-- Overall: the latest nightly run against x.com -->
+      <div class="overall-status">
+        <div class="status-indicator unknown" id="overall-indicator">
+          <span class="status-dot grey" id="overall-dot"></span>
+          <span id="overall-text">Loading the last verification</span>
+        </div>
+        <div class="verified-meta" id="verified-meta">Reading status.json from the nightly run.</div>
+      </div>
+
+      <!-- Per-feature result -->
+      <section class="section" aria-labelledby="checks-title">
+        <h2 class="section-title" id="checks-title">Verified against x.com, nightly</h2>
+        <p class="empty-state">Every night an automated run exercises the real read paths against the live site, with no account, and records what works. A failure here is everyone's, not your machine's. Check from your own machine with <code>node scripts/live-check.mjs</code>, or run <code>xactions doctor</code>.</p>
+        <div id="checks"></div>
+      </section>
+
+      <!-- History from history.json -->
+      <section class="section" aria-labelledby="history-title">
+        <h2 class="section-title" id="history-title">Last 30 days</h2>
+        <div class="uptime-grid" id="uptime-grid" aria-label="Nightly results for the last 30 days"></div>
+        <div class="uptime-legend">
+          <span><span class="legend-dot ok"></span> Every check passed</span>
+          <span><span class="legend-dot partial"></span> Some failing</span>
+          <span><span class="legend-dot outage"></span> Something broke that night</span>
+          <span><span class="legend-dot none"></span> No run</span>
+        </div>
+      </section>
+
+      <!-- Hosted services: checked live from this page -->
+      <section class="section" aria-labelledby="hosted-title">
+        <h2 class="section-title" id="hosted-title">Hosted API</h2>
+        <div class="service-list">
+          <div class="service-row">
+            <div class="service-info">
+              <span class="icon">⚡</span>
+              <div>
+                <div class="service-name">API Server</div>
+                <div class="service-desc">Video download, thread unroll, AI features. Checked from your browser just now.</div>
+              </div>
+            </div>
+            <div class="service-status checking" id="api-status">⏳ Checking...</div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <h3>ℹ️ Most tools run locally</h3>
+          <p>Browser scripts, the MCP server, the CLI and the extension run on your machine and do not depend on our servers. What they depend on is x.com, which is what the nightly check above verifies.</p>
+        </div>
+      </section>
+
+      <!-- Report Issue -->
+      <section class="report-section">
+        <p>Something not working? Let us know.</p>
+        <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/issues/new" target="_blank" rel="noopener noreferrer" class="report-btn">🐛 Report an Issue</a>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand"><h3>⚡ XActions</h3><p>Free, open-source X/Twitter automation toolkit. Mass unfollow, detect unfollowers, auto-engage, and grow your audience without expensive API fees.</p></div>
+      <div class="footer-links"><h4>Product</h4><a href="/features">Features</a><a href="/video">Video Downloader</a><a href="/pricing">Pricing</a><a href="/run">Run Scripts</a><a href="/dashboard">Dashboard</a><a href="/automations">Automations</a><a href="/workflows">Workflows</a><a href="/analytics">Analytics</a><a href="/monitor">Monitor</a></div>
+      <div class="footer-links"><h4>AI & Developers</h4><a href="/ai">AI Integration</a><a href="/ai-api">AI API</a><a href="/mcp">MCP Server</a><a href="/docs">Documentation</a></div>
+      <div class="footer-links"><h4>Tutorials</h4><a href="/tutorials">All Tutorials</a><a href="/tutorials/unfollow">Mass Unfollow</a><a href="/tutorials/scrapers">Scrapers</a><a href="/tutorials/automation">Automation</a><a href="/tutorials/mcp">MCP Setup</a></div>
+      <div class="footer-links"><h4>Company</h4><a href="/about">About</a><a href="https://github.com/authrain-cloud-abdullahformuli/XActions" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/authrain-cloud-abdullahformuli" target="_blank" rel="noopener noreferrer">Twitter</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 XActions. Not affiliated with X Corp.</p><p>Made with ❤️ by <a href="https://github.com/authrain-cloud-abdullahformuli" target="_blank" rel="noopener noreferrer">@authrain</a></p></div>
+  </footer>
+
+  <script>
+    // Published by .github/workflows/live-check.yml on the repository's
+    // `status` branch. The shape is documented in src/utils/liveStatus.js.
+    const STATUS_URL = 'https://raw.githubusercontent.com/authrain-cloud-abdullahformuli/XActions/status/status.json';
+    const HISTORY_URL = 'https://raw.githubusercontent.com/authrain-cloud-abdullahformuli/XActions/status/history.json';
+    const PILL_TEXT = { pass: 'Works', fail: 'Broken', limited: 'Rate limited', skipped: 'Not checked' };
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    // Feature strings carry `backticked` command names; render those as code.
+    function withCode(className, text) {
+      const node = el('div', className);
+      String(text).split('`').forEach((part, i) => {
+        if (part) node.append(i % 2 ? el('code', '', part) : part);
+      });
+      return node;
+    }
+
+    async function getJson(url) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const res = await fetch(url, { cache: 'no-cache', signal: controller.signal });
+        return res.ok ? await res.json() : null;
+      } catch (e) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function ago(iso) {
+      const hours = Math.floor((Date.now() - Date.parse(iso)) / 3600000);
+      if (hours < 1) return 'under an hour ago';
+      if (hours < 48) return hours + 'h ago';
+      return Math.floor(hours / 24) + ' days ago';
+    }
+
+    function setOverall(state, text) {
+      const classes = { ok: ['operational', 'green'], degraded: ['degraded', 'yellow'], down: ['down', 'red'], unknown: ['unknown', 'grey'] }[state];
+      document.getElementById('overall-indicator').className = 'status-indicator ' + classes[0];
+      document.getElementById('overall-dot').className = 'status-dot ' + classes[1];
+      document.getElementById('overall-text').textContent = text;
+    }
+
+    function renderOverall(status) {
+      const s = status.summary;
+      if (status.openRegressions.length > 0) {
+        setOverall('down', 'x.com changed: ' + status.openRegressions.join(', ') + ' broke');
+      } else if (s.fail > 0) {
+        setOverall('degraded', s.fail + ' of ' + s.checked + ' checks failing');
+      } else {
+        setOverall('ok', 'All ' + s.checked + ' checks pass');
+      }
+      const meta = document.getElementById('verified-meta');
+      meta.textContent = '';
+      const when = new Date(status.generatedAt);
+      meta.append('Verified against x.com on ' + status.date + ' at ' + when.toISOString().slice(11, 16) + ' UTC (' + ago(status.generatedAt) + '), xactions ' + status.package.version + '. ');
+      if (s.limited) meta.append(s.limited + ' rate limited, ');
+      meta.append(s.skipped + ' not checked. ');
+      if (status.run && /^https:\/\/github\.com\//.test(status.run.url)) {
+        const link = el('a', '', 'See the run');
+        link.href = status.run.url;
+        link.rel = 'noopener noreferrer';
+        link.target = '_blank';
+        meta.append(link);
+      }
+    }
+
+    function renderTable(container, caption, checks, fresh) {
+      if (checks.length === 0) return;
+      const table = el('table', 'check-table');
+      table.append(el('caption', '', caption));
+      const head = el('tr');
+      ['Feature', 'Result', 'Time'].forEach((h) => head.append(el('th', '', h)));
+      const thead = el('thead');
+      thead.append(head);
+      table.append(thead);
+      const tbody = el('tbody');
+      for (const c of checks) {
+        const tr = el('tr');
+        const name = el('td');
+        name.append(el('div', 'check-name', c.label), withCode('check-feature', c.feature), el('div', 'check-detail', c.detail));
+        if (Array.isArray(c.items) && c.items.length) {
+          const details = el('details');
+          const matched = c.items.filter((i) => i.matched).length;
+          details.append(el('summary', '', matched + ' of ' + c.items.length + ' selectors match'));
+          const list = el('ul');
+          for (const item of c.items) {
+            const li = el('li', '', (item.matched ? 'match ' : 'missing ') + item.name + ' ');
+            li.append(el('code', '', item.selector));
+            list.append(li);
+          }
+          details.append(list);
+          name.append(details);
+        }
+        if (c.status !== 'pass' && c.lastPassedAt) {
+          name.append(el('div', 'check-feature', 'Last worked ' + c.lastPassedAt.slice(0, 10)));
+        }
+        const result = el('td');
+        const pill = el('span', 'pill ' + c.status, PILL_TEXT[c.status] || c.status);
+        if (fresh.has(c.id)) pill.append(el('span', 'new', '(new)'));
+        result.append(pill);
+        tr.append(name, result, el('td', 'check-ms', c.status === 'skipped' ? '' : (c.ms / 1000).toFixed(1) + 's'));
+        tbody.append(tr);
+      }
+      table.append(tbody);
+      container.append(table);
+    }
+
+    function renderHistory(history) {
+      const grid = document.getElementById('uptime-grid');
+      grid.textContent = '';
+      const byDay = new Map();
+      for (const entry of Array.isArray(history) ? history : []) {
+        if (entry && typeof entry.date === 'string') byDay.set(entry.date, entry);
+      }
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        const entry = byDay.get(d);
+        const day = el('div', 'uptime-day');
+        if (!entry) {
+          day.classList.add('none');
+          day.title = d + ': no run';
+        } else {
+          if (entry.regressions && entry.regressions.length) day.classList.add('down');
+          else if (entry.fail > 0) day.classList.add('partial');
+          day.title = d + ': ' + entry.pass + '/' + (entry.pass + entry.fail) + ' pass' + (entry.failing && entry.failing.length ? ', failing ' + entry.failing.join(', ') : '');
+        }
+        grid.append(day);
+      }
+    }
+
+    (async function renderLiveCheck() {
+      const [status, history] = await Promise.all([getJson(STATUS_URL), getJson(HISTORY_URL)]);
+      const container = document.getElementById('checks');
+      if (!status || status.version !== 1 || !Array.isArray(status.checks)) {
+        setOverall('unknown', 'No verification published yet');
+        document.getElementById('verified-meta').textContent = 'The nightly run has not published a result, or it could not be reached from this browser.';
+        renderHistory([]);
+        return;
+      }
+      renderOverall(status);
+      const fresh = new Set(status.regressions);
+      renderTable(container, 'No account', status.checks.filter((c) => c.tier === 'guest'), fresh);
+      renderTable(container, 'With a dedicated test account', status.checks.filter((c) => c.tier === 'session'), fresh);
+      renderHistory(history);
+    })();
+
+    // The hosted API, checked from this browser.
+    (async function checkAPI() {
+      const node = document.getElementById('api-status');
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch('/api/health', { signal: controller.signal });
+        clearTimeout(timeout);
+        node.className = res.ok ? 'service-status ok' : 'service-status error';
+        node.textContent = res.ok ? '🟢 Operational' : '🟡 Degraded';
+      } catch (e) {
+        node.className = 'service-status error';
+        node.textContent = '🔴 Unavailable';
+      }
+    })();
+  </script>
+</body>
+</html>

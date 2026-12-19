@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security Policy — XActions Docs</title>
+<meta name="description" content="Do not open a public issue. Open a private security advisory on GitHub, or contact @authrain directly.">
+<meta name="keywords" content="xactions, twitter automation, x automation, free, open source, security, policy, project info">
+<meta name="author" content="Abdullah Formuli">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Security Policy — XActions">
+<meta property="og:description" content="Do not open a public issue. Open a private security advisory on GitHub, or contact @authrain directly.">
+<meta property="og:url" content="https://xactions.app/docs/project/security">
+<meta property="og:image" content="https://xactions.app/og-docs.png">
+<meta property="og:site_name" content="XActions">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@authrain">
+<meta name="twitter:title" content="Security Policy — XActions">
+<meta name="twitter:description" content="Do not open a public issue. Open a private security advisory on GitHub, or contact @authrain directly.">
+<meta name="twitter:image" content="https://xactions.app/og-docs.png">
+
+<link rel="canonical" href="https://xactions.app/docs/project/security">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="/docs/assets/docs.css">
+
+<script>
+/* Applied before first paint so a dark-theme reader never sees a white flash. */
+(function(){try{var t=localStorage.getItem('xactions-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Security Policy — XActions Docs",
+  "description": "Do not open a public issue. Open a private security advisory on GitHub, or contact @authrain directly.",
+  "url": "https://xactions.app/docs/project/security",
+  "image": "https://xactions.app/og-docs.png",
+  "author": { "@type": "Person", "name": "Abdullah Formuli", "url": "https://github.com/authrain-cloud-abdullahformuli" },
+  "publisher": { "@type": "Organization", "name": "XActions", "url": "https://xactions.app" },
+  "isAccessibleForFree": true,
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "mainEntityOfPage": "https://xactions.app/docs/project/security",
+  "articleSection": "Project Info",
+  "keywords": "xactions, twitter automation, x automation, free, open source, security, policy, project info"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xactions.app" },
+    { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://xactions.app/docs" },
+    { "@type": "ListItem", "position": 3, "name": "Project Info", "item": "https://xactions.app/docs" },
+    { "@type": "ListItem", "position": 4, "name": "Security Policy", "item": "https://xactions.app/docs/project/security" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Open navigation">☰</button>
+  <a class="topbar__brand" href="/">⚡ XActions</a>
+  <div class="topbar__spacer"></div>
+  <button class="search-trigger" data-search-trigger aria-label="Search documentation">
+    <span aria-hidden="true">🔍</span><span class="search-trigger__label">Search docs</span><kbd>⌘K</kbd>
+  </button>
+  <nav class="topbar__nav" aria-label="Main">
+    <a class="topbar__link" href="/docs" aria-current="page">Docs</a>
+    <a class="topbar__link" href="/tutorials">Tutorials</a>
+    <a class="topbar__link" href="/examples">Examples</a>
+    <a class="topbar__link" href="https://github.com/authrain-cloud-abdullahformuli/XActions" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="icon-btn" data-theme-toggle aria-label="Switch theme">☾</button>
+</header>
+
+<div class="scrim" data-scrim></div>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation sections">
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Guides &amp; Reference</div>
+      <a class="sidebar__link" href="/docs/guides/a2a-api-reference">A2A API Reference — XActions</a>
+      <a class="sidebar__link" href="/docs/guides/a2a-protocol">A2A Protocol — XActions</a>
+      <a class="sidebar__link" href="/docs/guides/brief">Account briefs: research the accounts you are about to tag</a>
+      <a class="sidebar__link" href="/docs/guides/portability">Account Portability — Export, Migrate &amp; Diff</a>
+      <a class="sidebar__link" href="/docs/guides/accounts">Accounts: keep several logins and switch between them</a>
+      <a class="sidebar__link" href="/docs">+ 76 more…</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Tutorials</div>
+      <a class="sidebar__link" href="/docs/learn/your-first-scrape">Tutorial 01 — Your first scrape</a>
+      <a class="sidebar__link" href="/docs/learn/mcp-with-claude">Tutorial 02 — Claude that can use X</a>
+      <a class="sidebar__link" href="/docs/learn/clean-up-your-following">Tutorial 03 — Clean up your following list</a>
+      <a class="sidebar__link" href="/docs/learn/build-a-brand-monitor">Tutorial 04 — Build a brand monitor</a>
+      <a class="sidebar__link" href="/docs/learn/competitive-intelligence">05: Read any account like an analyst</a>
+      <a class="sidebar__link" href="/docs/learn/everything-is-json">06: Everything is JSON</a>
+      <a class="sidebar__link" href="/docs/learn/your-x-archive">07: Read your own X archive</a>
+      <a class="sidebar__link" href="/docs/learn/readme">Tutorials</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Official X API</div>
+      <a class="sidebar__link" href="/docs/x-api/readme">The official X API in XActions</a>
+      <a class="sidebar__link" href="/docs/x-api/endpoints">X API v2 endpoint reference</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Developer Guides</div>
+      <a class="sidebar__link" href="/docs/guides/developer/agent-troubleshooting">Agent Troubleshooting Guide</a>
+      <a class="sidebar__link" href="/docs/guides/developer/browser-script-patterns">Browser Script Patterns</a>
+      <a class="sidebar__link" href="/docs/guides/developer/selectors">X/Twitter DOM Selectors Reference</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Architecture</div>
+      <a class="sidebar__link" href="/docs/architecture/http-scraper">HTTP-Based Scraper — Architecture &amp; Implementation Plan</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Browser Automation</div>
+      <a class="sidebar__link" href="/docs/automation/advanced-techniques">Advanced Automation Techniques</a>
+      <a class="sidebar__link" href="/docs/automation/getting-started-browser">Getting Started with Browser Automation</a>
+      <a class="sidebar__link" href="/docs/automation/actions-reference">XActions Actions Library Reference (`actions.js`)</a>
+      <a class="sidebar__link" href="/docs/automation/scripts-reference">XActions Automation Scripts — Complete Reference</a>
+      <a class="sidebar__link" href="/docs/automation/core-reference">XActions Core Module Reference (`core.js`)</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Research &amp; Architecture</div>
+      <a class="sidebar__link" href="/docs/research/llm-powered-thought-leader">24/7 LLM-Powered Thought Leadership Agent — Architecture &amp; Implementation Guide</a>
+      <a class="sidebar__link" href="/docs/research/algorithm-cultivation">Algorithmic Feed Cultivation: A Technical Research Paper on Automated Thought Leadership via Platform Signal Training</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Case Studies</div>
+      <a class="sidebar__link" href="/docs/case-studies/robust-dom-extraction">Robust DOM Extraction: A Case Study in Browser Automation Resilience</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Agent Skills</div>
+      <a class="sidebar__link" href="/docs/skills/account-backup">Account Backup &amp; Data Export</a>
+      <a class="sidebar__link" href="/docs/skills/account-tools">Account Tools (Miscellaneous)</a>
+      <a class="sidebar__link" href="/docs/skills/algorithm-cultivation">Algorithm Cultivation &amp; Thought Leadership</a>
+      <a class="sidebar__link" href="/docs/skills/analytics-insights">Analytics &amp; Insights</a>
+      <a class="sidebar__link" href="/docs/skills/articles-longform">Articles &amp; Longform</a>
+      <a class="sidebar__link" href="/docs">+ 45 more…</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Skill References</div>
+      <a class="sidebar__link" href="/docs/skills/algorithm-cultivation-algorithm-internals">Algorithm Internals &amp; Architecture</a>
+      <a class="sidebar__link" href="/docs/skills/analytics-insights-script-configs">Analytics Script Configs</a>
+      <a class="sidebar__link" href="/docs/skills/blocking-muting-management-script-details">Blocking &amp; Muting Script Details</a>
+      <a class="sidebar__link" href="/docs/skills/algorithm-cultivation-browser-scripts">Browser Scripts Reference</a>
+      <a class="sidebar__link" href="/docs/skills/content-posting-script-configs">Content Posting Script Configs</a>
+      <a class="sidebar__link" href="/docs">+ 4 more…</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Claude Prompt Library</div>
+      <a class="sidebar__link" href="/docs/prompts/mcp-setup-and-first-commands">Tutorial: Setting Up XActions MCP Server with Claude</a>
+      <a class="sidebar__link" href="/docs/prompts/unfollow-non-followers-cleanup">Tutorial: Unfollow Non-Followers &amp; Follower Cleanup with Claude</a>
+      <a class="sidebar__link" href="/docs/prompts/growth-automation-suite">Tutorial: Growth Automation Suite — Grow Your X Account on Autopilot</a>
+      <a class="sidebar__link" href="/docs/prompts/scraping-research-analysis">Tutorial: Tweet Scraping, Profile Analysis &amp; Research with Claude</a>
+      <a class="sidebar__link" href="/docs/prompts/content-posting-threads-scheduling">Tutorial: Content Posting, Threads, Polls &amp; Scheduling with Claude</a>
+      <a class="sidebar__link" href="/docs">+ 19 more…</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Project Info</div>
+      <a class="sidebar__link" href="/docs/project/maintainers">Maintainers</a>
+      <a class="sidebar__link" href="/docs/project/changelog">Changelog</a>
+      <a class="sidebar__link" href="/docs/project/roadmap">Roadmap</a>
+      <a class="sidebar__link" href="/docs/project/security" aria-current="page">Security Policy</a>
+      <a class="sidebar__link" href="/docs/project/readme">XActions: the complete X/Twitter automation toolkit</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Extensions &amp; Plugins</div>
+      <a class="sidebar__link" href="/docs/extras/scripts">Chrome DevTools Console Scripts</a>
+      <a class="sidebar__link" href="/docs/extras/examples">Examples</a>
+      <a class="sidebar__link" href="/docs/extras/integrations-n8n">n8n-nodes-xactions</a>
+      <a class="sidebar__link" href="/docs/extras/extension">XActions Browser Extension</a>
+      <a class="sidebar__link" href="/docs/extras/src-plugins-excel">XActions Excel Plugin</a>
+      <a class="sidebar__link" href="/docs/extras/src-plugins-google-sheets">XActions Google Sheets Plugin</a>
+      <a class="sidebar__link" href="/docs/extras/src-plugins-template">xactions-plugin-example</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Launch &amp; Releases</div>
+      <a class="sidebar__link" href="/docs/launch/v310-launch-content">XActions v3.1.0 — Launch Content</a>
+    </div>
+  </aside>
+
+  <main class="content" id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://xactions.app">Home</a> <span aria-hidden="true">›</span> <a href="https://xactions.app/docs">Docs</a> <span aria-hidden="true">›</span> <a href="https://xactions.app/docs">Project Info</a> <span aria-hidden="true">›</span> <span>Security Policy</span>
+    </nav>
+
+    <span class="eyebrow">📄 Project Info</span>
+
+    <article class="prose">
+<h1 id="security-policy">Security Policy</h1>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
+<p>Do <strong>not</strong> open a public issue. Open a <a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/security/advisories/new">private security advisory</a>
+on GitHub, or contact <a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli">@authrain</a> directly.</p>
+<p>Include what you did, what happened, and what you expected. Give a reasonable window
+for a fix before disclosing. Security reports are answered ahead of everything else.</p>
+<h2 id="supported-versions">Supported versions</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3.5.x</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>&lt; 3.5</td>
+<td>No. Upgrade; releases are frequent and free.</td>
+</tr>
+</tbody></table>
+<h2 id="what-this-project-does-with-your-credentials">What this project does with your credentials</h2>
+<p>XActions acts as you, on your machine, with your own X session. That has consequences
+worth stating plainly:</p>
+<ul>
+<li><strong>Your session cookies are a live login.</strong> Anyone who can read
+<code>~/.xactions/cookies.json</code> can post as you. XActions writes credential files
+owner-only (<code>0600</code>, inside a <code>0700</code> directory) and <code>.gitignore</code> refuses to track
+them. Treat that file like an SSH key: do not paste it into an issue, do not commit
+it, do not sync it to a shared drive.</li>
+<li><strong>Nothing is sent anywhere.</strong> Reads and writes go to x.com directly. There is no
+telemetry, no analytics beacon, and no server of ours in the path. The one exception
+is a feature you configure yourself, such as an LLM provider for generated replies,
+which sends only what you asked it to send.</li>
+<li><strong>The hosted API is separate and optional.</strong> Nothing you run locally requires it.</li>
+<li><strong>Signing keys have no defaults.</strong> The API refuses to boot in production without
+<code>JWT_SECRET</code>. It used to fall back to a constant published in this repository, which
+meant anyone could forge a token; that fallback is gone.</li>
+</ul>
+<p>If you run the API server yourself, generate a real secret, and keep the plugin
+installer and webhook endpoints off the public internet unless you have reviewed them:</p>
+<pre><code class="language-bash">openssl rand -hex 32
+</code></pre>
+<h2 id="where-this-project-stands-with-x">Where this project stands with X</h2>
+<p>XActions reads x.com through the same internal endpoints the website uses,
+authenticated as you. In August 2026, X sent cease-and-desist letters over third-party
+front ends built on that surface. Our position, so nobody has to guess:</p>
+<ul>
+<li><strong>XActions runs on your machine, with your session, at your direction.</strong> It is a
+client, not a service. We do not operate a scraping service, we do not resell X data,
+and we never hold anyone else&#39;s session.</li>
+<li><strong>We will not build a hosted service that scrapes X on other people&#39;s behalf.</strong> It is
+on the &quot;deliberately not building&quot; list in <a href="/docs/project/roadmap">ROADMAP.md</a>.</li>
+<li><strong>If X wants something changed, we want to hear from them.</strong> Contact
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli">@authrain</a> and we will engage in good faith.</li>
+</ul>
+<h3 id="the-risk-you-are-taking-on">The risk you are taking on</h3>
+<p>X&#39;s rules prohibit automated following, liking, retweeting, and unsolicited automated
+DMs. Enforcement escalates from a temporary write block to permanent suspension. That
+risk is real, and it is yours:</p>
+<ul>
+<li>Use a dedicated account for anything experimental.</li>
+<li>Keep the pacing defaults. Every bulk action jitters its delays, rests periodically,
+and backs off when X pushes back. Removing that to go faster is how accounts get
+restricted, which is why the fastest preset is labelled as risky where it is offered.</li>
+<li>Prefer reads. Reading public data is a materially different risk from writing.</li>
+<li>Automated DM campaigns are not supported here and will not be. Reading and exporting
+your own conversations is a different thing, and that is supported.</li>
+</ul>
+<p>XActions is provided for research and personal use, with no warranty. You are
+responsible for what you run, and for the terms of any service you point it at.</p>
+<h2 id="anti-bot-reality">Anti-bot reality</h2>
+<p>X uses Cloudflare Turnstile at login, rate-limits by account and by IP, blocks
+datacenter address ranges, and binds tokens to a client fingerprint.
+<code>puppeteer-extra-plugin-stealth</code> helps and is not sufficient on its own in 2026. If you
+are being challenged constantly, the answer is usually a residential IP and slower
+pacing, not more retries.</p>
+<!-- pq-crypto:start -->
+<h2 id="cryptography-and-post-quantum-readiness">Cryptography and post-quantum readiness</h2>
+<p>Reviewed 2026-12-10 against NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA), NIST IR 8547 and NSA CNSA 2.0.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What this repository uses</th>
+<th>Quantum status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Transport (Node.js)</td>
+<td>TLS comes from the OpenSSL bundled with Node. <code>engines.node</code> is <code>^22.20.0 || &gt;=24.5.0</code>. The production <code>Dockerfile</code> and <code>deploy/docker/cli.Dockerfile</code> use <code>node:22-trixie-slim</code>, the <code>xspace-agents</code> images use <code>node:24-trixie-slim</code>. Debian 13 ships OpenSSL 3.5 for the system tools and Chromium; the <code>node:*-slim</code> tags still point at Debian 12 (OpenSSL 3.0).</td>
+<td>Node 22.20+ and 24.5+ bundle OpenSSL 3.5, which offers the hybrid X25519MLKEM768 key exchange (X25519 plus ML-KEM-768, FIPS 203) by default. Node 18 and 20 are end of life and bundle OpenSSL 3.0, which cannot negotiate it.</td>
+</tr>
+<tr>
+<td>Transport (Python)</td>
+<td>The <code>xeepy</code> package (<code>python/xeepy</code>) uses Python&#39;s <code>ssl</code> module and the OpenSSL it was built against. <code>requires-python</code> is 3.10 or later.</td>
+<td>X25519MLKEM768 needs OpenSSL 3.5 or later: Debian trixie (the current <code>python:*-slim</code> base) or Alpine 3.22+. Bookworm-based images ship OpenSSL 3.0 and cannot negotiate it.</td>
+</tr>
+<tr>
+<td>TLS verification</td>
+<td>No code path disables certificate verification (<code>rejectUnauthorized</code>, <code>verify=False</code> and similar do not appear outside documentation text).</td>
+<td>Certificate chains are checked against the system trust store.</td>
+</tr>
+<tr>
+<td>API session tokens</td>
+<td><code>jsonwebtoken</code> HS256 with <code>JWT_SECRET</code>, through <code>api/utils/sessionToken.js</code> and <code>api/utils/secrets.js</code>. The server refuses to start in production without the secret or with the <code>.env.example</code> placeholder, and warns when it is shorter than 32 characters (<code>openssl rand -hex 32</code> gives 256 bits). <code>jsonwebtoken</code> verifies with the HMAC family only, so <code>alg: none</code> is rejected.</td>
+<td>Symmetric, so unaffected by quantum attacks beyond Grover&#39;s square-root speedup. A 256-bit secret keeps its margin.</td>
+</tr>
+<tr>
+<td>Stored credentials</td>
+<td>Session cookies saved by the API are encrypted with AES-256-GCM (<code>api/routes/session-auth.js</code>, key from scrypt over <code>COOKIE_ENCRYPTION_KEY</code>, and <code>api/utils/security.js</code>, which now writes <code>gcm:&lt;iv&gt;:&lt;tag&gt;:&lt;ciphertext&gt;</code> with a random 12-byte IV). <code>api/utils/security.js</code> still reads the earlier AES-256-CBC format so stored values open. Monitor sessions are sealed with AES-256-GCM too. Passwords are hashed with bcrypt.</td>
+<td>AES-256 keeps a 128-bit post-quantum margin.</td>
+</tr>
+<tr>
+<td>Random values</td>
+<td>Nonces, session ids, instance ids and the Python <code>random_string</code> helper use <code>crypto.randomBytes</code>, <code>crypto.randomUUID</code> or <code>secrets</code>. <code>Math.random</code> and Python <code>random</code> remain only for human-like pacing, jitter and sampling in the browser automation, which is not secret.</td>
+<td>CSPRNG output is not affected by quantum attacks.</td>
+</tr>
+<tr>
+<td>Webhook and API signatures</td>
+<td>HMAC-SHA-256 for webhooks (<code>api/routes/webhooks.js</code>, <code>api/services/payment-webhooks.js</code>). OAuth 1.0a request signing in <code>src/xapi/oauth1.js</code> uses HMAC-SHA1 because the X API mandates it.</td>
+<td>HMAC-SHA-256 is unaffected. HMAC-SHA1 is a protocol requirement of the third party and is used as a MAC, not for collision resistance.</td>
+</tr>
+<tr>
+<td>Local cookie import</td>
+<td><code>src/client/auth/cookieImport.js</code> decrypts Chrome&#39;s own cookie store with AES-128-CBC, the format Chrome writes.</td>
+<td>Read path for a third-party format, not a choice made by this repository.</td>
+</tr>
+<tr>
+<td>Short labels</td>
+<td><code>python/xeepy/core/utils.py</code> <code>hash_string</code> is a truncated MD5 label, kept so labels callers already stored do not change. It is flagged <code>usedforsecurity=False</code> and not used for authentication.</td>
+<td>Not a security use.</td>
+</tr>
+<tr>
+<td>Solana keys</td>
+<td>Solana signing appears in the documentation and article generators only. The application code holds no Solana private key.</td>
+<td>Quantum-vulnerable (Ed25519). NIST IR 8547 deprecates EdDSA after 2030 and disallows it after 2035. Account keys can only move to a post-quantum scheme through a Solana protocol change.</td>
+</tr>
+<tr>
+<td>EVM keys</td>
+<td>The MCP server&#39;s x402 client signs payments with a secp256k1 key supplied by the operator in <code>X402_PRIVATE_KEY</code> (viem), and SIWE sign-in verifies wallet signatures. The repository generates, logs and stores no private key.</td>
+<td>Quantum-vulnerable (ECDSA) on the IR 8547 dates. Only an Ethereum protocol change can move account keys.</td>
+</tr>
+<tr>
+<td>Application signatures</td>
+<td>The only asymmetric signatures are ones this repository verifies or produces for a third party: SIWE and wallet signatures, and ES256 JWTs for a payment provider&#39;s API shown in the article generator. The repository owns no signature scheme with both ends, so there is nothing to co-sign.</td>
+<td>Quantum-vulnerable (ECDSA). The migration target is ML-DSA (FIPS 204), added beside the classical signature first once a counterpart supports it.</td>
+</tr>
+</tbody></table>
+<p>Dates that apply: NIST IR 8547 (final, October 2026) deprecates quantum-vulnerable signatures and key establishment (RSA, ECDSA, EdDSA, ECDH) after 2030 and disallows them after 2035, and disallows 112-bit symmetric ciphers in 2030. CNSA 2.0 requires quantum-resistant algorithms in new US National Security System acquisitions from 2027-01-01. AES-256 and SHA-256 or stronger keep their security margin against quantum search.</p>
+<p>Report a weakness in this section the same way as any other vulnerability.</p>
+<!-- pq-crypto:end -->
+
+    </article>
+
+    <div class="page-meta">
+      <span>6 min read</span>
+      <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/edit/main/SECURITY.md" target="_blank" rel="noopener">Edit this page</a>
+      <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/issues/new?title=Docs%3A%20Security%20Policy" target="_blank" rel="noopener">Report a problem</a>
+    </div>
+
+    <nav class="page-nav" aria-label="Previous and next">
+      <a class="page-nav__link" href="/docs/project/roadmap"><span class="page-nav__dir">← Previous</span><span class="page-nav__title">Roadmap</span></a>
+      <a class="page-nav__link page-nav__link--next" href="/docs/project/readme"><span class="page-nav__dir">Next →</span><span class="page-nav__title">XActions: the complete X/Twitter automation toolkit</span></a>
+    </nav>
+
+    <div class="callout">
+      <h3>⚡ Free and open source</h3>
+      <p>No API keys, no monthly fees, no signup. Star the repo if it saved you a subscription.</p>
+      <a class="btn" href="https://github.com/authrain-cloud-abdullahformuli/XActions" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </main>
+
+  <aside class="toc" data-toc aria-label="On this page">
+    <div class="toc__heading">On this page</div>
+  </aside>
+</div>
+
+<dialog class="search-dialog" data-search-dialog aria-label="Search documentation">
+  <input class="search-dialog__input" data-search-input type="search" placeholder="Search the documentation…" aria-label="Search query" autocomplete="off" spellcheck="false">
+  <div class="search-dialog__results" data-search-results role="listbox" aria-label="Search results"></div>
+  <div class="search-dialog__footer">
+    <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+    <span><kbd>↵</kbd> open</span>
+    <span><kbd>esc</kbd> close</span>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <h4>XActions</h4>
+      <p>Free, open-source X/Twitter automation.</p>
+      <p>Maintained by Abdullah Formuli</p>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <a href="/docs/learn/your-first-scrape">Your first scrape</a>
+      <a href="/docs/learn/mcp-with-claude">MCP with Claude</a>
+      <a href="/examples">Examples</a>
+      <a href="/docs/guides/troubleshooting">Troubleshooting</a>
+    </div>
+    <div>
+      <h4>Reference</h4>
+      <a href="/docs/guides/cli-reference">CLI</a>
+      <a href="/docs/guides/api-reference">API</a>
+      <a href="/docs/guides/mcp-setup">MCP server</a>
+      <a href="/docs/guides/browser-scripts">Browser scripts</a>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <a href="https://github.com/authrain-cloud-abdullahformuli/XActions" target="_blank" rel="noopener">GitHub</a>
+      <a href="/docs/project/maintainers">Maintainers</a>
+      <a href="/docs/project/changelog">Changelog</a>
+      <a href="/docs/project/security">Security</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p>© 2024–2026 XActions. Apache-2.0 licensed. No API fees.</p>
+  </div>
+</footer>
+
+<script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

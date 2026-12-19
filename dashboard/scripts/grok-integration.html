@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser console script for interacting with Grok AI | XActions</title>
+  <meta name="description" content="Browser console script for interacting with Grok AI. Free browser console script for X/Twitter: paste it into DevTools on x.com, no API key needed.">
+  <meta name="keywords" content="xactions, twitter automation, x automation, browser script, devtools console, free, open source, grok, integration, ai &amp; developer">
+  <meta name="author" content="Abdullah Formuli">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Browser console script for interacting with Grok AI — XActions">
+  <meta property="og:description" content="Browser console script for interacting with Grok AI. Free browser console script for X/Twitter: paste it into DevTools on x.com, no API key needed.">
+  <meta property="og:url" content="https://xactions.app/scripts/grok-integration">
+  <meta property="og:site_name" content="XActions">
+  <meta property="og:image" content="https://xactions.app/og-run.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@authrain">
+  <meta name="twitter:title" content="Browser console script for interacting with Grok AI — XActions">
+  <meta name="twitter:description" content="Browser console script for interacting with Grok AI. Free browser console script for X/Twitter: paste it into DevTools on x.com, no API key needed.">
+  <meta name="twitter:image" content="https://xactions.app/og-run.png">
+
+  <link rel="canonical" href="https://xactions.app/scripts/grok-integration">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Browser console script for interacting with Grok AI | XActions",
+    "description": "Browser console script for interacting with Grok AI. Free browser console script for X/Twitter: paste it into DevTools on x.com, no API key needed.",
+    "url": "https://xactions.app/scripts/grok-integration",
+    "author": { "@type": "Person", "name": "Abdullah Formuli", "url": "https://github.com/authrain-cloud-abdullahformuli" },
+    "publisher": { "@type": "Organization", "name": "XActions", "url": "https://xactions.app" },
+    "datePublished": "2026-03-30",
+    "dateModified": "2026-03-30",
+    "articleSection": "AI & Developer",
+    "keywords": "xactions, twitter automation, x automation, browser script, devtools console, free, open source, grok, integration, ai & developer"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xactions.app" },
+      { "@type": "ListItem", "position": 2, "name": "Scripts", "item": "https://xactions.app/scripts" },
+      { "@type": "ListItem", "position": 3, "name": "AI & Developer", "item": "https://xactions.app/scripts#ai-developer" },
+      { "@type": "ListItem", "position": 4, "name": "Browser console script for interacting with Grok AI", "item": "https://xactions.app/scripts/grok-integration" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    .article { padding: 24px 20px; }
+    .article h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .article h2 { font-size: 1.375rem; font-weight: 700; margin: 32px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .article h3 { font-size: 1.125rem; font-weight: 600; margin: 24px 0 8px; color: var(--accent); }
+    .article p { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 16px; }
+    .article a { color: var(--accent); text-decoration: none; }
+    .article a:hover { text-decoration: underline; }
+    .article strong { color: var(--text-primary); }
+    .article code { background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: 'Monaco','Menlo','Consolas', monospace; font-size: 0.875rem; color: var(--accent); }
+    .article p, .article li, .article td, .article :not(pre) > code { overflow-wrap: anywhere; }
+    .article pre { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; margin: 16px 0; }
+    .article pre code { background: none; padding: 0; color: var(--text-primary); font-size: 0.8125rem; display: block; }
+    .article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.875rem; }
+    .article th { background: var(--bg-secondary); padding: 10px 12px; text-align: left; border: 1px solid var(--border); font-weight: 600; }
+    .article td { padding: 10px 12px; border: 1px solid var(--border); color: var(--text-secondary); }
+    .cat-badge { display: inline-block; background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; margin-bottom: 16px; }
+    .meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.8125rem; color: var(--text-secondary); }
+    .meta-row span { display: flex; align-items: center; gap: 4px; }
+    .usage-steps { margin-left: 24px; margin-bottom: 16px; }
+    .usage-steps li { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 8px; padding-left: 4px; }
+    .warning-box { background: rgba(244, 33, 46, 0.1); border: 1px solid var(--error); border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .warning-box p { color: var(--error); margin: 0; font-size: 0.875rem; }
+    .controls-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .controls-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .code-block { position: relative; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--bg-tertiary); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 0.75rem; z-index: 10; transition: all .2s; }
+    .copy-btn:hover { background: var(--accent); color: #fff; }
+    .full-code { margin-top: 32px; }
+    .full-code pre { max-height: 600px; overflow-y: auto; }
+    .cta-box { background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin: 32px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary); }
+    .cta-box p { color: var(--text-secondary); margin-bottom: 16px; }
+    .cta-box a { display: inline-block; padding: 12px 24px; background: var(--accent); color: #fff; border-radius: 9999px; text-decoration: none; font-weight: 700; transition: background .2s; }
+    .cta-box a:hover { background: var(--accent-hover); }
+    .sidebar-right { width: 350px; padding: 16px 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sidebar-card { background: var(--bg-secondary); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .sidebar-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .sidebar-card a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; padding: 6px 0; border-bottom: 1px solid var(--border); transition: color .2s; }
+    .sidebar-card a:last-child { border-bottom: none; }
+    .sidebar-card a:hover { color: var(--accent); }
+    .breadcrumb { font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .source-badge { display: inline-block; background: var(--bg-tertiary); color: var(--text-secondary); padding: 2px 8px; border-radius: 6px; font-size: 0.6875rem; margin-left: 8px; }
+    @media (max-width: 1024px) { .sidebar-right { display: none; } }
+    @media (max-width: 768px) {
+      /* A wide table scrolls inside its own box instead of widening the page. */
+      .article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .article pre { font-size: 0.75rem; }
+      .meta-row { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar-left" aria-label="Main navigation"></aside>
+    <script src="/js/sidebar.js"></script>
+
+    <main class="main-content" id="main-content">
+      <header class="main-header">
+        <h1>🧠 Browser console script for interacting with Grok AI</h1>
+        <div class="breadcrumb">
+          <a href="/">Home</a> › <a href="/scripts">Scripts</a> › <a href="/scripts#ai-developer">AI &amp; Developer</a> › Browser console script for interacting with Grok AI
+        </div>
+      </header>
+
+      <article class="article">
+        <span class="cat-badge">AI &amp; Developer</span>
+        <span class="source-badge">scripts</span>
+
+        <div class="meta-row">
+          
+          
+          <span>187 lines</span>
+          <span>by Abdullah Formuli</span>
+        </div>
+
+        <p>Browser console script for interacting with Grok AI — a free, open-source browser console script for X/Twitter automation. No API keys or fees required.</p>
+
+        
+
+        <h2>How to Use</h2>
+        <ol class="usage-steps">
+        <li>Navigate to <a href="https://x.com" rel="noopener">x.com</a> and log in</li>
+        <li>Open DevTools Console (F12 or Cmd+Option+I)</li>
+        
+        <li>Paste the script below and press Enter</li>
+      </ol>
+        
+
+        
+        
+        <section class="config-code">
+        <h2>Default Configuration</h2>
+        <div class="code-block">
+          <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.querySelector('code').textContent).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+          <pre><code>const CONFIG = {
+    prompt: 'Analyze the latest tech trends on X',
+    waitForResponse: true,
+    maxWaitMs: 30000,
+  };</code></pre>
+        </div>
+      </section>
+
+        <section class="full-code">
+          <h2>Full Script</h2>
+          <p>Copy and paste this entire script into your browser DevTools console on <a href="https://x.com" rel="noopener">x.com</a>.</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.querySelector('code').textContent).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy Script',2000)})">Copy Script</button>
+            <pre><code>// Copyright (c) 2026 Abdullah Formuli. Licensed under the Apache License, Version 2.0.
+// scripts/grokIntegration.js
+// Browser console script for interacting with Grok AI on X
+// Paste in DevTools console on x.com/i/grok
+// by Abdullah Formuli
+
+(() =&gt; {
+  const sleep = (ms) =&gt; new Promise(r =&gt; setTimeout(r, ms));
+
+  // =============================================
+  // CONFIGURATION
+  // =============================================
+  const CONFIG = {
+    prompt: 'Analyze the latest tech trends on X',
+    waitForResponse: true,
+    maxWaitMs: 30000,
+  };
+  // =============================================
+
+  const SELECTORS = {
+    input: '[data-testid=&quot;grokInput&quot;], textarea[placeholder*=&quot;Ask&quot;], textarea[placeholder*=&quot;ask&quot;], [contenteditable=&quot;true&quot;]',
+    send: '[data-testid=&quot;grokSendButton&quot;], button[aria-label=&quot;Send&quot;], button[data-testid*=&quot;send&quot;]',
+    response: '[data-testid=&quot;grokResponse&quot;], [data-testid=&quot;grokResponseText&quot;]',
+    newChat: '[data-testid=&quot;grokNewChat&quot;], a[href=&quot;/i/grok&quot;]',
+  };
+
+  const findEl = (selectorString) =&gt; {
+    for (const sel of selectorString.split(',').map(s =&gt; s.trim())) {
+      const el = document.querySelector(sel);
+      if (el) return el;
+    }
+    return null;
+  };
+
+  const typeInto = async (el, text) =&gt; {
+    el.focus();
+    await sleep(200);
+    if (el.contentEditable === 'true') {
+      document.execCommand('selectAll', false, null);
+      document.execCommand('insertText', false, text);
+    } else {
+      const nativeSet = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set
+        || Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+      if (nativeSet) {
+        nativeSet.call(el, text);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        el.value = text;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    await sleep(300);
+  };
+
+  const waitForResponse = async (maxMs) =&gt; {
+    const startTime = Date.now();
+    let lastLength = 0;
+    let stableCount = 0;
+
+    console.log('⏳ Waiting for Grok response...');
+
+    while (Date.now() - startTime &lt; maxMs) {
+      const responseEls = document.querySelectorAll(SELECTORS.response);
+      if (responseEls.length &gt; 0) {
+        const lastEl = responseEls[responseEls.length - 1];
+        const currentLength = (lastEl.textContent || '').length;
+
+        if (currentLength &gt; 0 &amp;&amp; currentLength === lastLength) {
+          stableCount++;
+          if (stableCount &gt;= 3) {
+            console.log('✅ Response received.');
+            return lastEl.textContent.trim();
+          }
+        } else {
+          stableCount = 0;
+          lastLength = currentLength;
+        }
+      }
+
+      await sleep(1000);
+      const elapsed = ((Date.now() - startTime) / 1000).toFixed(0);
+      if (parseInt(elapsed) % 5 === 0 &amp;&amp; parseInt(elapsed) &gt; 0) {
+        console.log(`   ⏳ Still waiting... (${elapsed}s)`);
+      }
+    }
+
+    // Timeout — grab whatever is there
+    const responseEls = document.querySelectorAll(SELECTORS.response);
+    if (responseEls.length &gt; 0) {
+      const text = responseEls[responseEls.length - 1].textContent?.trim();
+      if (text) {
+        console.log('⚠️ Timeout reached, but partial response captured.');
+        return text;
+      }
+    }
+
+    // Fallback: try markdown or grok-related elements
+    const fallback = document.querySelectorAll('[data-testid*=&quot;grok&quot;], [class*=&quot;markdown&quot;]');
+    if (fallback.length &gt; 0) {
+      const text = fallback[fallback.length - 1].textContent?.trim();
+      if (text) return text;
+    }
+
+    return null;
+  };
+
+  const run = async () =&gt; {
+    console.log('🤖 Grok Integration — AI Assistant');
+    console.log('━'.repeat(50));
+    console.log(`  Prompt: &quot;${CONFIG.prompt.slice(0, 80)}${CONFIG.prompt.length &gt; 80 ? '...' : ''}&quot;`);
+    console.log(`  Max wait: ${CONFIG.maxWaitMs / 1000}s`);
+    console.log('');
+
+    // Check page
+    if (!window.location.href.includes('/i/grok')) {
+      console.log('⚠️ Navigate to x.com/i/grok first.');
+      console.log('🔗 Redirecting...');
+      window.location.href = 'https://x.com/i/grok';
+      return;
+    }
+
+    await sleep(2000);
+
+    // Find input
+    const inputEl = findEl(SELECTORS.input);
+    if (!inputEl) {
+      console.error('❌ Grok input field not found.');
+      console.log('   Tried selectors:', SELECTORS.input);
+      console.log('   Make sure the Grok page is fully loaded.');
+      return;
+    }
+
+    console.log('✅ Found Grok input field.');
+
+    // Type prompt
+    console.log('📝 Typing prompt...');
+    await typeInto(inputEl, CONFIG.prompt);
+    await sleep(500);
+
+    // Find and click send
+    const sendBtn = findEl(SELECTORS.send);
+    if (!sendBtn) {
+      console.error('❌ Send button not found. Trying Enter key...');
+      inputEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      await sleep(500);
+    } else {
+      console.log('🚀 Sending prompt...');
+      sendBtn.click();
+    }
+
+    await sleep(1000);
+
+    // Wait for response
+    if (CONFIG.waitForResponse) {
+      const response = await waitForResponse(CONFIG.maxWaitMs);
+
+      if (response) {
+        console.log('\n━━━ 🤖 GROK RESPONSE ━━━');
+        console.log(response);
+        console.log('━'.repeat(50));
+
+        console.log(`\n📊 Response stats:`);
+        console.log(`  Length: ${response.length} characters`);
+        console.log(`  Words: ~${response.split(/\s+/).length}`);
+        console.log(`  Time: ${new Date().toLocaleString()}`);
+
+        try {
+          await navigator.clipboard.writeText(response);
+          console.log('📋 Response copied to clipboard!');
+        } catch (e) {}
+      } else {
+        console.log('❌ No response received within timeout.');
+        console.log(`   Try increasing CONFIG.maxWaitMs (currently ${CONFIG.maxWaitMs}ms).`);
+        console.log('   Or check if Grok is available in your region/account.');
+      }
+    } else {
+      console.log('⏭️ Not waiting for response (CONFIG.waitForResponse = false).');
+      console.log('   Check the Grok chat for the reply.');
+    }
+
+    console.log('\n✅ Grok integration complete.');
+  };
+
+  run();
+})();
+</code></pre>
+          </div>
+        </section>
+
+        <div class="cta-box">
+          <h3>⚡ More XActions Scripts</h3>
+          <p>Browse 300+ free browser scripts for X/Twitter automation. No API keys, no fees.</p>
+          <a href="/scripts">Browse All Scripts</a>
+        </div>
+      </article>
+    </main>
+
+    <aside class="sidebar-right">
+      <div class="sidebar-card">
+        <h3>🧠 AI &amp; Developer</h3>
+        <a href="/scripts">Browse all scripts</a>
+      </div>
+      <div class="sidebar-card">
+        <h3>🔗 Quick Links</h3>
+        <a href="/scripts">All Scripts</a>
+        <a href="/features">Features</a>
+        <a href="/docs">Documentation</a>
+        <a href="/tutorials">Tutorials</a>
+        <a href="/mcp">MCP Server</a>
+        <a href="https://github.com/authrain-cloud-abdullahformuli/XActions" rel="noopener">GitHub</a>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

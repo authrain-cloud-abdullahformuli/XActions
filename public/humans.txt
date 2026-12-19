@@ -1,0 +1,9 @@
+/* TEAM */
+Maintainer: Abdullah Formuli
+GitHub: https://github.com/authrain-cloud-abdullahformuli
+Contact: authrainmedia@gmail.com
+
+/* SITE */
+Last update: 2026-12-18
+Language: English
+Doctype: Markdown

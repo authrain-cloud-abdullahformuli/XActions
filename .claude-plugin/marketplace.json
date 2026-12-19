@@ -1,0 +1,22 @@
+{
+  "name": "xactions",
+  "owner": {
+    "name": "Abdullah Formuli"
+  },
+  "description": "Plugin for the XActions X/Twitter automation toolkit and MCP server.",
+  "plugins": [
+    {
+      "name": "xactions",
+      "source": "./plugins/xactions",
+      "description": "Scrape X/Twitter profiles, followers, tweets and search without the paid API, and run approval-gated account actions through the XActions MCP server.",
+      "category": "automation",
+      "tags": [
+        "twitter",
+        "x",
+        "scraping",
+        "automation",
+        "mcp"
+      ]
+    }
+  ]
+}

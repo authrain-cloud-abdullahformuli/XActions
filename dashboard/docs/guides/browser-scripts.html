@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Browser Scripts — XActions Docs</title>
+<meta name="description" content="The zero-install surface. Copy a script, paste it into your browser&#39;s DevTools console on x.com, and it runs against the page you already have open, using the">
+<meta name="keywords" content="xactions, twitter automation, x automation, free, open source, browser, scripts, guides &amp; reference">
+<meta name="author" content="Abdullah Formuli">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Browser Scripts — XActions">
+<meta property="og:description" content="The zero-install surface. Copy a script, paste it into your browser&#39;s DevTools console on x.com, and it runs against the page you already have open, using the">
+<meta property="og:url" content="https://xactions.app/docs/guides/browser-scripts">
+<meta property="og:image" content="https://xactions.app/og-docs.png">
+<meta property="og:site_name" content="XActions">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@authrain">
+<meta name="twitter:title" content="Browser Scripts — XActions">
+<meta name="twitter:description" content="The zero-install surface. Copy a script, paste it into your browser&#39;s DevTools console on x.com, and it runs against the page you already have open, using the">
+<meta name="twitter:image" content="https://xactions.app/og-docs.png">
+
+<link rel="canonical" href="https://xactions.app/docs/guides/browser-scripts">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="/docs/assets/docs.css">
+
+<script>
+/* Applied before first paint so a dark-theme reader never sees a white flash. */
+(function(){try{var t=localStorage.getItem('xactions-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Browser Scripts — XActions Docs",
+  "description": "The zero-install surface. Copy a script, paste it into your browser's DevTools console on x.com, and it runs against the page you already have open, using the",
+  "url": "https://xactions.app/docs/guides/browser-scripts",
+  "image": "https://xactions.app/og-docs.png",
+  "author": { "@type": "Person", "name": "Abdullah Formuli", "url": "https://github.com/authrain-cloud-abdullahformuli" },
+  "publisher": { "@type": "Organization", "name": "XActions", "url": "https://xactions.app" },
+  "isAccessibleForFree": true,
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "mainEntityOfPage": "https://xactions.app/docs/guides/browser-scripts",
+  "articleSection": "Guides & Reference",
+  "keywords": "xactions, twitter automation, x automation, free, open source, browser, scripts, guides & reference"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xactions.app" },
+    { "@type": "ListItem", "position": 2, "name": "Docs", "item": "https://xactions.app/docs" },
+    { "@type": "ListItem", "position": 3, "name": "Guides & Reference", "item": "https://xactions.app/docs" },
+    { "@type": "ListItem", "position": 4, "name": "Browser Scripts", "item": "https://xactions.app/docs/guides/browser-scripts" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Open navigation">☰</button>
+  <a class="topbar__brand" href="/">⚡ XActions</a>
+  <div class="topbar__spacer"></div>
+  <button class="search-trigger" data-search-trigger aria-label="Search documentation">
+    <span aria-hidden="true">🔍</span><span class="search-trigger__label">Search docs</span><kbd>⌘K</kbd>
+  </button>
+  <nav class="topbar__nav" aria-label="Main">
+    <a class="topbar__link" href="/docs" aria-current="page">Docs</a>
+    <a class="topbar__link" href="/tutorials">Tutorials</a>
+    <a class="topbar__link" href="/examples">Examples</a>
+    <a class="topbar__link" href="https://github.com/authrain-cloud-abdullahformuli/XActions" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="icon-btn" data-theme-toggle aria-label="Switch theme">☾</button>
+</header>
+
+<div class="scrim" data-scrim></div>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation sections">
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Guides &amp; Reference</div>
+      <a class="sidebar__link" href="/docs/guides/a2a-api-reference">A2A API Reference — XActions</a>
+      <a class="sidebar__link" href="/docs/guides/a2a-protocol">A2A Protocol — XActions</a>
+      <a class="sidebar__link" href="/docs/guides/brief">Account briefs: research the accounts you are about to tag</a>
+      <a class="sidebar__link" href="/docs/guides/portability">Account Portability — Export, Migrate &amp; Diff</a>
+      <a class="sidebar__link" href="/docs/guides/accounts">Accounts: keep several logins and switch between them</a>
+      <a class="sidebar__link" href="/docs/guides/algorithm-builder">Algorithm Builder — 24/7 Niche Growth Automation</a>
+      <a class="sidebar__link" href="/docs/guides/analytics-advanced">Analytics &amp; Sentiment Analysis</a>
+      <a class="sidebar__link" href="/docs/guides/architecture">Architecture</a>
+      <a class="sidebar__link" href="/docs/guides/ask">Ask XActions</a>
+      <a class="sidebar__link" href="/docs/guides/audience-overlap">Audience Overlap Analysis</a>
+      <a class="sidebar__link" href="/docs/guides/spaces-agent">Autonomous Space Agent</a>
+      <a class="sidebar__link" href="/docs/guides/browser-extension">Browser Extension</a>
+      <a class="sidebar__link" href="/docs/guides/browser-scripts" aria-current="page">Browser Scripts</a>
+      <a class="sidebar__link" href="/docs/guides/bulk-operations">Bulk Operations</a>
+      <a class="sidebar__link" href="/docs/guides/configuration">Configuration</a>
+      <a class="sidebar__link" href="/docs/guides/content-calendar">Content Calendar</a>
+      <a class="sidebar__link" href="/docs/guides/control-panel">Control Panel — Browser Automation UI</a>
+      <a class="sidebar__link" href="/docs/guides/dashboard">Dashboard</a>
+      <a class="sidebar__link" href="/docs/guides/database">Database Schema</a>
+      <a class="sidebar__link" href="/docs/guides/deployment">Deployment Guide</a>
+      <a class="sidebar__link" href="/docs/guides/docker">Docker: the CLI and the MCP server with no Node install</a>
+      <a class="sidebar__link" href="/docs/guides/engagement-booster">Engagement Booster — Smart Tweet Engagement</a>
+      <a class="sidebar__link" href="/docs/guides/engage">Engagement sweeps: like, repost, and reply across a whole feed</a>
+      <a class="sidebar__link" href="/docs/guides/evergreen-recycler">Evergreen Content Recycler</a>
+      <a class="sidebar__link" href="/docs/guides/examples">Examples</a>
+      <a class="sidebar__link" href="/docs/guides/follower-crm">Follower CRM</a>
+      <a class="sidebar__link" href="/docs/guides/getting-started">Getting Started with XActions</a>
+      <a class="sidebar__link" href="/docs/guides/history-store">History Store &amp; Auto-Snapshots</a>
+      <a class="sidebar__link" href="/docs/guides/media-archive">Media archive</a>
+      <a class="sidebar__link" href="/docs/guides/monitoring">Monitoring Guide</a>
+      <a class="sidebar__link" href="/docs/guides/notifications">Notifications</a>
+      <a class="sidebar__link" href="/docs/guides/orgs">Organizations: run a family of X accounts as a team</a>
+      <a class="sidebar__link" href="/docs/guides/x402">Paying for XActions: x402 and MCP</a>
+      <a class="sidebar__link" href="/docs/guides/plugins">Plugin System</a>
+      <a class="sidebar__link" href="/docs/guides/streaming">Real-Time Streaming</a>
+      <a class="sidebar__link" href="/docs/guides/streams">Real-time Streams — Live Twitter Monitoring</a>
+      <a class="sidebar__link" href="/docs/guides/reputation-audit">Reputation audit: AI-score your own timeline, get a shareable card</a>
+      <a class="sidebar__link" href="/docs/guides/scheduler">Scheduler &amp; Webhook Triggers</a>
+      <a class="sidebar__link" href="/docs/guides/scrapers">Scrapers</a>
+      <a class="sidebar__link" href="/docs/guides/scraping-infrastructure">Scraping Infrastructure</a>
+      <a class="sidebar__link" href="/docs/guides/scraping">Scraping Infrastructure</a>
+      <a class="sidebar__link" href="/docs/guides/analytics">Sentiment Analysis &amp; Reputation Monitoring</a>
+      <a class="sidebar__link" href="/docs/guides/skills">Skills Reference</a>
+      <a class="sidebar__link" href="/docs/guides/social-graph">Social Graph</a>
+      <a class="sidebar__link" href="/docs/guides/graph">Social Graph — Network Analysis &amp; Visualization</a>
+      <a class="sidebar__link" href="/docs/guides/graph-system">Social Graph System</a>
+      <a class="sidebar__link" href="/docs/guides/stealth-scraping">Stealth Scraping &amp; Proxy Rotation</a>
+      <a class="sidebar__link" href="/docs/guides/search-sweep">Sweep an X search: delete, like, repost, or reply to every result</a>
+      <a class="sidebar__link" href="/docs/guides/scheduling">Task Scheduling</a>
+      <a class="sidebar__link" href="/docs/guides/teams">Team Management</a>
+      <a class="sidebar__link" href="/docs/guides/cryptocurrency-api-guide">The Complete Guide to Cryptocurrency APIs in 2026</a>
+      <a class="sidebar__link" href="/docs/guides/mcp-remote">The hosted MCP server</a>
+      <a class="sidebar__link" href="/docs/guides/agents">Thought Leader Agent</a>
+      <a class="sidebar__link" href="/docs/guides/agent-advanced">Thought Leader Agent — Advanced Features</a>
+      <a class="sidebar__link" href="/docs/guides/agent-api-reference">Thought Leader Agent — API Reference</a>
+      <a class="sidebar__link" href="/docs/guides/agent-architecture">Thought Leader Agent — Architecture</a>
+      <a class="sidebar__link" href="/docs/guides/agent-config-reference">Thought Leader Agent — Configuration Reference</a>
+      <a class="sidebar__link" href="/docs/guides/agent-getting-started">Thought Leader Agent — Getting Started</a>
+      <a class="sidebar__link" href="/docs/guides/agent-system">Thought Leader Agent System</a>
+      <a class="sidebar__link" href="/docs/guides/troubleshooting">Troubleshooting</a>
+      <a class="sidebar__link" href="/docs/guides/price-correlation">Tweet-Price Correlation</a>
+      <a class="sidebar__link" href="/docs/guides/video-downloader">Video Downloader</a>
+      <a class="sidebar__link" href="/docs/guides/video">Video Engine — Programmatic Video Generation</a>
+      <a class="sidebar__link" href="/docs/guides/video-generation">Video Generation</a>
+      <a class="sidebar__link" href="/docs/guides/watchers">Watchers: get alerted the moment an account changes</a>
+      <a class="sidebar__link" href="/docs/guides/workflows">Workflow Engine</a>
+      <a class="sidebar__link" href="/docs/guides/x-developer-api-crypto-guide-2026">X Developer API in 2026: The Complete Guide for Crypto Builders</a>
+      <a class="sidebar__link" href="/docs/guides/dom-selectors">X/Twitter DOM Selector Reference</a>
+      <a class="sidebar__link" href="/docs/guides/ai-api">XActions AI API Documentation</a>
+      <a class="sidebar__link" href="/docs/guides/api-reference">XActions API Reference</a>
+      <a class="sidebar__link" href="/docs/guides/automation">XActions Automation Framework Guide</a>
+      <a class="sidebar__link" href="/docs/guides/chat">XActions Chat</a>
+      <a class="sidebar__link" href="/docs/guides/cli-reference">XActions CLI Reference</a>
+      <a class="sidebar__link" href="/docs/guides/xactions-reference">XActions Complete Function Reference</a>
+      <a class="sidebar__link" href="/docs/guides/readme">XActions Documentation</a>
+      <a class="sidebar__link" href="/docs/guides/extension-api">XActions Extension — Internal API Reference</a>
+      <a class="sidebar__link" href="/docs/guides/extension">XActions Extension — User Guide</a>
+      <a class="sidebar__link" href="/docs/guides/growth_strategy">XActions Growth Strategy: 76 → 100,000 Stars</a>
+      <a class="sidebar__link" href="/docs/guides/mcp-setup">XActions MCP Server Setup Guide</a>
+      <a class="sidebar__link" href="/docs/guides/rest-api">XActions REST API Reference</a>
+      <a class="sidebar__link" href="/docs/guides/feature_inventory">XActions v5.0.0: Complete Feature Inventory</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Tutorials</div>
+      <a class="sidebar__link" href="/docs/learn/your-first-scrape">Tutorial 01 — Your first scrape</a>
+      <a class="sidebar__link" href="/docs/learn/mcp-with-claude">Tutorial 02 — Claude that can use X</a>
+      <a class="sidebar__link" href="/docs/learn/clean-up-your-following">Tutorial 03 — Clean up your following list</a>
+      <a class="sidebar__link" href="/docs/learn/build-a-brand-monitor">Tutorial 04 — Build a brand monitor</a>
+      <a class="sidebar__link" href="/docs/learn/competitive-intelligence">05: Read any account like an analyst</a>
+      <a class="sidebar__link" href="/docs/learn/everything-is-json">06: Everything is JSON</a>
+      <a class="sidebar__link" href="/docs/learn/your-x-archive">07: Read your own X archive</a>
+      <a class="sidebar__link" href="/docs/learn/readme">Tutorials</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Official X API</div>
+      <a class="sidebar__link" href="/docs/x-api/readme">The official X API in XActions</a>
+      <a class="sidebar__link" href="/docs/x-api/endpoints">X API v2 endpoint reference</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Developer Guides</div>
+      <a class="sidebar__link" href="/docs/guides/developer/agent-troubleshooting">Agent Troubleshooting Guide</a>
+      <a class="sidebar__link" href="/docs/guides/developer/browser-script-patterns">Browser Script Patterns</a>
+      <a class="sidebar__link" href="/docs/guides/developer/selectors">X/Twitter DOM Selectors Reference</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Architecture</div>
+      <a class="sidebar__link" href="/docs/architecture/http-scraper">HTTP-Based Scraper — Architecture &amp; Implementation Plan</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Browser Automation</div>
+      <a class="sidebar__link" href="/docs/automation/advanced-techniques">Advanced Automation Techniques</a>
+      <a class="sidebar__link" href="/docs/automation/getting-started-browser">Getting Started with Browser Automation</a>
+      <a class="sidebar__link" href="/docs/automation/actions-reference">XActions Actions Library Reference (`actions.js`)</a>
+      <a class="sidebar__link" href="/docs/automation/scripts-reference">XActions Automation Scripts — Complete Reference</a>
+      <a class="sidebar__link" href="/docs/automation/core-reference">XActions Core Module Reference (`core.js`)</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Research &amp; Architecture</div>
+      <a class="sidebar__link" href="/docs/research/llm-powered-thought-leader">24/7 LLM-Powered Thought Leadership Agent — Architecture &amp; Implementation Guide</a>
+      <a class="sidebar__link" href="/docs/research/algorithm-cultivation">Algorithmic Feed Cultivation: A Technical Research Paper on Automated Thought Leadership via Platform Signal Training</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Case Studies</div>
+      <a class="sidebar__link" href="/docs/case-studies/robust-dom-extraction">Robust DOM Extraction: A Case Study in Browser Automation Resilience</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Agent Skills</div>
+      <a class="sidebar__link" href="/docs/skills/account-backup">Account Backup &amp; Data Export</a>
+      <a class="sidebar__link" href="/docs/skills/account-tools">Account Tools (Miscellaneous)</a>
+      <a class="sidebar__link" href="/docs/skills/algorithm-cultivation">Algorithm Cultivation &amp; Thought Leadership</a>
+      <a class="sidebar__link" href="/docs/skills/analytics-insights">Analytics &amp; Insights</a>
+      <a class="sidebar__link" href="/docs/skills/articles-longform">Articles &amp; Longform</a>
+      <a class="sidebar__link" href="/docs">+ 45 more…</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Skill References</div>
+      <a class="sidebar__link" href="/docs/skills/algorithm-cultivation-algorithm-internals">Algorithm Internals &amp; Architecture</a>
+      <a class="sidebar__link" href="/docs/skills/analytics-insights-script-configs">Analytics Script Configs</a>
+      <a class="sidebar__link" href="/docs/skills/blocking-muting-management-script-details">Blocking &amp; Muting Script Details</a>
+      <a class="sidebar__link" href="/docs/skills/algorithm-cultivation-browser-scripts">Browser Scripts Reference</a>
+      <a class="sidebar__link" href="/docs/skills/content-posting-script-configs">Content Posting Script Configs</a>
+      <a class="sidebar__link" href="/docs">+ 4 more…</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Claude Prompt Library</div>
+      <a class="sidebar__link" href="/docs/prompts/mcp-setup-and-first-commands">Tutorial: Setting Up XActions MCP Server with Claude</a>
+      <a class="sidebar__link" href="/docs/prompts/unfollow-non-followers-cleanup">Tutorial: Unfollow Non-Followers &amp; Follower Cleanup with Claude</a>
+      <a class="sidebar__link" href="/docs/prompts/growth-automation-suite">Tutorial: Growth Automation Suite — Grow Your X Account on Autopilot</a>
+      <a class="sidebar__link" href="/docs/prompts/scraping-research-analysis">Tutorial: Tweet Scraping, Profile Analysis &amp; Research with Claude</a>
+      <a class="sidebar__link" href="/docs/prompts/content-posting-threads-scheduling">Tutorial: Content Posting, Threads, Polls &amp; Scheduling with Claude</a>
+      <a class="sidebar__link" href="/docs">+ 19 more…</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Project Info</div>
+      <a class="sidebar__link" href="/docs/project/maintainers">Maintainers</a>
+      <a class="sidebar__link" href="/docs/project/changelog">Changelog</a>
+      <a class="sidebar__link" href="/docs/project/roadmap">Roadmap</a>
+      <a class="sidebar__link" href="/docs/project/security">Security Policy</a>
+      <a class="sidebar__link" href="/docs/project/readme">XActions: the complete X/Twitter automation toolkit</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Extensions &amp; Plugins</div>
+      <a class="sidebar__link" href="/docs/extras/scripts">Chrome DevTools Console Scripts</a>
+      <a class="sidebar__link" href="/docs/extras/examples">Examples</a>
+      <a class="sidebar__link" href="/docs/extras/integrations-n8n">n8n-nodes-xactions</a>
+      <a class="sidebar__link" href="/docs/extras/extension">XActions Browser Extension</a>
+      <a class="sidebar__link" href="/docs/extras/src-plugins-excel">XActions Excel Plugin</a>
+      <a class="sidebar__link" href="/docs/extras/src-plugins-google-sheets">XActions Google Sheets Plugin</a>
+      <a class="sidebar__link" href="/docs/extras/src-plugins-template">xactions-plugin-example</a>
+    </div>
+    <div class="sidebar__group">
+      <div class="sidebar__heading">Launch &amp; Releases</div>
+      <a class="sidebar__link" href="/docs/launch/v310-launch-content">XActions v3.1.0 — Launch Content</a>
+    </div>
+  </aside>
+
+  <main class="content" id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://xactions.app">Home</a> <span aria-hidden="true">›</span> <a href="https://xactions.app/docs">Docs</a> <span aria-hidden="true">›</span> <a href="https://xactions.app/docs">Guides &amp; Reference</a> <span aria-hidden="true">›</span> <span>Browser Scripts</span>
+    </nav>
+
+    <span class="eyebrow">📖 Guides &amp; Reference</span>
+
+    <article class="prose">
+<h1 id="browser-scripts">Browser Scripts</h1>
+<p>The zero-install surface. Copy a script, paste it into your browser&#39;s DevTools
+console on x.com, and it runs against the page you already have open, using the
+session you are already logged into.</p>
+<p>No <code>npm install</code>, no API key, no cookie extraction, no server. This is the
+fastest way to try XActions, and for one-off cleanup jobs it is often the right
+tool rather than a fallback.</p>
+<hr>
+<h2 id="how-to-run-one">How to run one</h2>
+<ol>
+<li>Open the page the script expects (each one names it below). For most, that
+is <code>https://x.com/YOUR_USERNAME/following</code>.</li>
+<li>Open DevTools:<ul>
+<li><strong>Windows/Linux</strong> — <kbd>F12</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></li>
+<li><strong>macOS</strong> — <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd></li>
+</ul>
+</li>
+<li>Click the <strong>Console</strong> tab.</li>
+<li>Paste the whole script and press <kbd>Enter</kbd>.</li>
+</ol>
+<p>The first time you paste into a console, Chrome asks you to type <code>allow pasting</code>. That is a browser safety feature, not something XActions can skip.</p>
+<h2 id="which-script-for-the-page-you-are-on">Which script for the page you are on</h2>
+<p>You do not need to know a script&#39;s name. Copy the address of the x.com page
+you are looking at (a search, a profile, someone&#39;s followers, your Bookmarks)
+and paste it into <a href="https://xactions.app/ask">xactions.app/ask</a>, the search box
+on <a href="https://xactions.app/scripts">xactions.app/scripts</a>, or the terminal:</p>
+<pre><code class="language-bash">xactions ask &quot;https://x.com/search?q=from%3Aauthrain%20mcp&amp;f=live&quot;
+</code></pre>
+<p>It lists the scripts that run on that kind of page, the recommended one first,
+and marks every script that likes, follows, deletes or posts with <strong>Changes
+your account</strong>. Ask for a copy (&quot;save&quot;, &quot;export&quot;, &quot;download&quot;) and those are
+left out entirely.</p>
+<p>To save the posts on any timeline (search, profile, list, Likes, Bookmarks,
+Home), the usual answer is the
+<a href="https://xactions.app/scripts/scraper-toolbox">Scraper Toolbox</a>
+(<code>scripts/twitter/scraper-toolbox.js</code>). It reads the data X itself loads, so
+long posts come out in full rather than cut at &quot;Show more&quot;, counts are exact,
+and image and video URLs are included. On a search, use the <strong>Latest</strong> tab
+(<code>&amp;f=live</code> in the address): <strong>Top</strong> shows only a selection.</p>
+<p>To be alerted the moment an account posts, edits its bio, deletes a post or
+drops a contract address, leave a <a href="/docs/guides/watchers">watcher</a> running in a tab; its
+alerts can reach Discord, Telegram, ntfy or your own bot through
+<a href="https://xactions.app/relay">xactions.app/relay</a>.</p>
+<p>Some tools exist as their own file in more than one folder (<code>browser/</code>,
+<code>scripts/</code>, <code>scripts/twitter/</code>, <code>src/automation/</code>). Each copy is kept; Ask
+links one and lists the others beside it.</p>
+<blockquote>
+<p><strong>Read what you paste.</strong> These scripts act as you, on your account. Every one
+in this repo is short enough to read end to end before you run it, and that is
+deliberate. Never paste a console script from anywhere without reading it.</p>
+</blockquote>
+<hr>
+<h2 id="install-as-a-userscript">Install as a userscript</h2>
+<p>Pasting has to be repeated every session. A userscript manager keeps the script
+for you instead: install once, and it waits in the manager&#39;s menu on x.com.</p>
+<ol>
+<li>Install <a target="_blank" rel="noopener noreferrer" href="https://www.tampermonkey.net/">Tampermonkey</a> or
+<a target="_blank" rel="noopener noreferrer" href="https://violentmonkey.github.io/">Violentmonkey</a> in your browser.</li>
+<li>Click a script&#39;s install link in the <a href="#install-links">list below</a>, or install
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/xactions.user.js">all tools in one userscript</a>.
+The manager shows the source and asks you to confirm.</li>
+<li>Open x.com, click the manager&#39;s toolbar icon, and pick the script from its
+menu.</li>
+</ol>
+<p>What to expect:</p>
+<ul>
+<li><strong>Nothing runs on page load</strong> unless you ask it to. A script runs only when
+you pick <strong>Run</strong> from the menu. Each run is a fresh start, exactly as if you
+had pasted it.</li>
+<li><strong>Feed-control tools can start by themselves.</strong> The tools that only hide,
+measure or switch tabs (Feed Filter, Demetricator, Promoted Hider, X Time
+Limit, Doomscroll Meter and the rest of that category) have one more menu
+entry, <strong>Auto-start is off (click to turn on)</strong>. Turned on, the tool starts on
+every x.com page load, which a time limit or a filter needs. It is off by
+default, it is set per tool, and it is never offered to a script that acts on
+your account. In the single &quot;all tools&quot; userscript the same switch is an
+<strong>Auto-start</strong> button next to <strong>Run</strong> in the tool picker.</li>
+<li><strong>A script that acts on your account asks first</strong>, and the question says
+whether dry run is on or off (or that the script has no dry run).</li>
+<li><strong>Wrong page?</strong> The menu entry says so, for example
+<code>Run Unfollow Non-Followers (wrong page: open x.com/*/following)</code>, and the
+dialog before the run repeats it. x.com changes pages without reloading, and
+the menu follows along.</li>
+<li><strong>Settings without editing the file.</strong> <strong>Settings</strong> opens a form built from
+the script&#39;s own <code>CONFIG</code> block: checkboxes for on/off options, one line per
+item for lists such as <code>whitelist</code>, JSON for nested options. Only the values
+you change are stored, in the manager&#39;s storage, so a later release that
+improves a default still reaches you. <strong>Reset to defaults</strong> clears them.
+Settings apply from the next run.</li>
+<li><strong>Updates.</strong> Each file&#39;s <code>@updateURL</code> points at the latest GitHub release, so
+the manager picks up a new version when one ships. Scripts that need
+<code>src/automation/core.js</code> carry it inside, so there is nothing to paste first.</li>
+<li><strong>Progress is in the console.</strong> The scripts log as they always have: open
+DevTools (<kbd>F12</kbd>) and the <strong>Console</strong> tab to follow a run. Scripts
+that publish console commands (<code>XActions.pause()</code> and the like) put them on
+the page, so they work from the console as before.</li>
+</ul>
+<p>The all-tools userscript registers a single menu entry that opens a picker:
+every tool grouped by category, with a filter, a wrong-page note on each, and
+<strong>Run</strong> and <strong>Settings</strong> buttons.</p>
+<h3 id="building-them-yourself">Building them yourself</h3>
+<pre><code class="language-bash">npm run build:userscripts     # dist/userscripts/&lt;id&gt;.user.js and xactions.user.js
+</code></pre>
+<p>The build reads <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/browser/index.json"><code>browser/index.json</code></a>, wraps each script
+without changing it beyond the settings hook, inlines <code>core.js</code> where a script
+needs it, and runs <code>node --check</code> on every file. Drag a built file onto the
+manager&#39;s dashboard to install it locally. The files are attached to every
+GitHub release by <code>.github/workflows/release.yml</code>; they are not committed.</p>
+<h3 id="install-links">Install links</h3>
+<!-- AUTOGEN:USERSCRIPTS start --><p><em>228 userscripts plus one with every tool. Generated by <code>npm run build:userscripts</code> from <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/browser/index.json"><code>browser/index.json</code></a>.</em></p>
+<p><strong>Everything in one install:</strong> <a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/xactions.user.js">XActions: all tools</a></p>
+<h4 id="watch-and-alerts">Watch and alerts</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/accountWatch.user.js">Account Watch</a></td>
+<td>Watch any number of X accounts from one tab and get an alert the moment one posts, replies, changes its bio, name, photo or link, or vanishes.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/caWatch.user.js">CA Watch</a></td>
+<td>Watch X accounts and live searches for new crypto token contract addresses and alert the moment a new one is posted, with the author, chain and a copy button.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/communityNotesWatch.user.js">Community Notes Watch</a></td>
+<td>Alert when a Community Note appears on, changes on or disappears from posts by the accounts you watch or posts you paste, with the note text and a history.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/deletedPostWatch.user.js">Deleted Post Watch</a></td>
+<td>Keep a copy of every post the accounts you watch publish and get an alert, with the archived text and media, when one of them deletes a post.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/editWatch.user.js">Edit Watch</a></td>
+<td>Capture every version of the posts the accounts you watch edit, with word-level diffs, and an urgent alert when an edit swaps a contract address or link.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/fakeCaReplyWatch.user.js">Fake CA Reply Watch</a></td>
+<td>Scan replies under your project&#39;s recent posts, plus Latest search for its name or ticker, and alert on any contract address that is not one of your official ones.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followWatch.user.js">Follow Watch</a></td>
+<td>See who the accounts you watch start following and stop following, with each new account&#39;s size, age, bio and any contract address or ticker, and an urgent alert when several follow the same account.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followerWatch.user.js">Follower Watch</a></td>
+<td>Get an alert when a notable account follows one of the accounts you watch (big, verified or on your VIP list), and when follower counts jump or drop, with a daily summary in the panel.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/handleChangeWatch.user.js">Handle Change Watch</a></td>
+<td>Remember the user id behind every account you follow (or a list you paste) and alert when one shows up under a new handle or display name, with full history.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/impersonatorWatch.user.js">Impersonator Watch</a></td>
+<td>Keep searching X for accounts that copy your project&#39;s handle, name, photo or bio, score each look-alike and alert on every new one with the reasons.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/kolConvergenceWatch.user.js">KOL Convergence Watch</a></td>
+<td>Watch a set of KOL and caller accounts and raise an urgent alert when several of them mention the same contract address, $TICKER or link within a short window.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/pollWatch.user.js">Poll Watch</a></td>
+<td>Track X polls over time: vote shares and totals sampled every few minutes and charted, with alerts when the lead changes and the final result when a poll closes.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/postVelocityWatch.user.js">Post Velocity Watch</a></td>
+<td>Track how fast one or more posts gain likes, reposts, quotes, replies, bookmarks and views, with a live chart and alerts on milestones, sudden surges and stalls.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/profileChangeWatch.user.js">Profile Change Watch</a></td>
+<td>A profile time machine for the accounts you watch: every name, bio, location, link, photo and header change is kept with its time, shown as a diff and alerted.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/projectRiskWatch.user.js">Project Risk Watch</a></td>
+<td>Watch the X accounts of crypto projects you hold and alert on rug-style signals such as a removed website, a changed contract address or a deletion spree, with a risk score per account.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/searchWatch.user.js">Search Watch</a></td>
+<td>Run several saved X searches on a loop and alert on every new matching post, with per-search rules (regex, followers, verified, account age, media, links, language).</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/spaceLiveWatch.user.js">Space Live Watch</a></td>
+<td>Watch a list of X accounts and get an alert when one schedules or starts a Space, and again when it ends, with the title, start time and link.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/tickerVelocityWatch.user.js">Ticker Velocity Watch</a></td>
+<td>Measure how fast cashtags, keywords or contract addresses are being posted about in Latest search and alert on spikes against their own rolling baseline.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/trendHistoryWatch.user.js">Trend History Watch</a></td>
+<td>Log X&#39;s Explore trends every few minutes into a history with first seen, peak rank and time on the list, and get an alert when a keyword, cashtag or project you watch trends or climbs fast.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="crypto-and-markets">Crypto and markets</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/calloutLedger.user.js">Callout Ledger</a></td>
+<td>Keep a running ledger of the token calls chosen accounts make: every post with a contract address or $TICKER, saved in your browser and exported for grading.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/cashtagMood.user.js">Cashtag Mood</a></td>
+<td>Read the live search for one or more cashtags and score each post bullish or bearish with a small editable crypto word list, shown as an hourly chart.</td>
+<td><code>x.com/search</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/contractAddressScanner.user.js">Contract Address Scanner</a></td>
+<td>Scroll any search, profile, list or timeline and collect every token contract address posted there (Solana and EVM), with first poster, mention count and authors.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/predictionTracker.user.js">Prediction Tracker</a></td>
+<td>Collect prediction posts from chosen accounts (&quot;will hit&quot;, &quot;by 2027&quot;, price targets, &quot;mark my words&quot;) into a saved list with the deadline parsed, and show which are due.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/shillWaveDetector.user.js">Shill Wave Detector</a></td>
+<td>Scan a search for a ticker or contract address and flag signs of a coordinated push: bursts from new or tiny accounts, near-identical text, shared links and same-minute posting.</td>
+<td><code>x.com/search</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="feed-control">Feed control</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/adCollector.user.js">Ad Collector</a></td>
+<td>Log every promoted post X shows you (advertiser, text, link domain, time, timeline) with stats by advertiser and CSV or JSON export, without clicking any ad.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/alwaysFollowingTab.user.js">Always Following Tab</a></td>
+<td>Keep the Following tab selected on X&#39;s Home timeline, switching back whenever X returns you to For You, with a small badge, and optionally pick the &quot;Recent&quot; sort when X offers it.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/autoExpand.user.js">Auto Expand</a></td>
+<td>Open &quot;Show more&quot; on long X posts as you scroll, optionally run &quot;Translate post&quot; too, and expand &quot;Show additional replies&quot; on a post page only when you ask.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/demetricator.user.js">Demetricator</a></td>
+<td>Hide the numbers on X: like, repost, reply, view, quote and bookmark counts on posts, and follower, following and post counts on profiles and hovercards, with the buttons still working.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/doomscrollMeter.user.js">Doomscroll Meter</a></td>
+<td>Count how much of X you consume: posts seen, distance scrolled in metres and time on X today, with per-day history kept in this browser and a small on-screen HUD.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/feedDiet.user.js">Feed Diet</a></td>
+<td>See which accounts take up your X timelines: posts shown and seconds on screen per account, as a live leaderboard with each account&#39;s share, exportable as CSV or JSON.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/feedFilter.user.js">Feed Filter</a></td>
+<td>Hide posts on any X timeline by keyword, regex, account, language, post type, link-only posts, engagement bait or crypto shilling, leaving a thin &quot;hidden: reason (show)&quot; stub.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/forYouAudit.user.js">For You Audit</a></td>
+<td>See what the For You tab actually shows you: accounts you follow versus not, replies, reposts, ads, topics and keywords, media types, verified share and top accounts, on a running dashboard you can export.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/promotedHider.user.js">Promoted Hider</a></td>
+<td>Hide promoted posts, &quot;Who to follow&quot;, &quot;Topics to follow&quot; and Premium upsells on X, optionally the trending sidebar too, and count what was hidden.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/xTimeLimit.user.js">X Time Limit</a></td>
+<td>Set a daily minutes budget and quiet hours for X; when time is up the page dims behind an overlay offering &quot;5 more minutes&quot; or &quot;Close&quot;, and every day is kept in a history you can export.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="privacy-and-safety">Privacy and safety</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/altTextAudit.user.js">Alt Text Audit</a></td>
+<td>List your own posts with images that have no alt text, with links, so you can find and fix them. Read-only: it never clicks an action button.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/bulkWhoCanReply.user.js">Bulk Who Can Reply</a></td>
+<td>Change &quot;who can reply&quot; on many of your own posts at once, picked by age, keyword or media, using the post menu X already offers. Dry run by default.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/dmRequestsCleaner.user.js">DM Requests Cleaner</a></td>
+<td>Delete message requests that match your rules (spam keywords, links, brand-new accounts, no mutual follow), with a cap per run and a dry run by default.</td>
+<td><code>x.com/messages/requests</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/hideRepliesBulk.user.js">Hide Replies in Bulk</a></td>
+<td>On one of your own posts, hide the replies that match your rules (keywords, regex, accounts you don&#39;t follow, new accounts, likely bots) with X&#39;s &quot;Hide reply&quot; menu item. Dry run by default.</td>
+<td><code>x.com/*/status/*</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/impersonatorFinder.user.js">Impersonator Finder</a></td>
+<td>Search People for your display name, your handle and look-alike handle variants, and list accounts that resemble yours with a similarity score so you can review and report them yourself.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/inactiveUnfollow.user.js">Inactive Unfollow</a></td>
+<td>Find the accounts you follow whose newest post or reply is older than N days, with a whitelist and mutual protection, and unfollow them with the profile&#39;s follow button. Dry run by default.</td>
+<td><code>x.com/*/following</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/leaveConversations.user.js">Leave Conversations</a></td>
+<td>Find threads where you are being mentioned by accounts that match your rules (not followed, keywords, many mentions) and leave them with X&#39;s &quot;Leave this conversation&quot; menu item. Dry run by default.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/pileOnShield.user.js">Pile-On Shield</a></td>
+<td>When a post goes viral, mute (not block) the repliers and quoters you don&#39;t follow who use hostile words or have brand-new accounts, and export the list so it can be undone. Dry run by default.</td>
+<td><code>x.com/*/status/*</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/privacyLeakScan.user.js">Privacy Leak Scan</a></td>
+<td>Scan your own posts and replies for personal details you may not want public (phone numbers, emails, addresses, birth dates, ID numbers, coordinates) and list each hit with a link.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/profanityScan.user.js">Profanity Scan</a></td>
+<td>Find your own posts and replies that contain words from an editable list or your own regex, with per-word counts and links, and export the result.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="research-and-analysis">Research and analysis</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedSearchBuilder.user.js">Advanced Search Builder</a></td>
+<td>A panel form for every X search operator with a live preview of the query, buttons to open it on the Top or Latest tab, and saved presets.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/conversationTree.user.js">Conversation Tree</a></td>
+<td>Collect a whole conversation under a post and rebuild the full reply tree from X&#39;s reply links, exported as nested JSON, a Markdown outline, GEXF and a CSV edge list.</td>
+<td><code>x.com/*/status/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/earliestFollowers.user.js">Earliest Followers</a></td>
+<td>Scroll an account&#39;s followers list to the end and list the oldest followers X still shows, with how far down the list it could reach.</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/engagementBaitDetector.user.js">Engagement Bait Detector</a></td>
+<td>Flag engagement bait on any timeline or search (&quot;like if&quot;, &quot;RT to win&quot;, &quot;comment YES&quot;, follow-for-follow, giveaway-for-follow, &quot;tag 3 friends&quot;) and show how much of the feed it is.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/hashtagNetwork.user.js">Hashtag Network</a></td>
+<td>Map which hashtags are used together in a search or on a profile: hashtag counts and pair weights, top pairs in the panel, and GEXF or CSV files for Gephi.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/hookAnalyzer.user.js">Hook Analyzer</a></td>
+<td>Compare the opening lines of the best and worst performing posts from a search or a set of profiles, and show which hook patterns over-index among the top posts.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/innerCircleMap.user.js">Inner Circle Map</a></td>
+<td>Map who follows whom inside a set of X accounts, plus the outside accounts most of them follow, and export the graph for Gephi.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/languageMix.user.js">Language Mix</a></td>
+<td>Show the share of each language X detected in a timeline or a search, using the lang code of every post, with example posts per language.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/linkDomainReport.user.js">Link Domain Report</a></td>
+<td>See which websites an account or a search links to most, from the full expanded URLs in X&#39;s responses, with counts, example posts and first and last seen dates.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/memeTemplateFinder.user.js">Meme Template Finder</a></td>
+<td>Find images posted again and again across a search or timeline, grouped by media URL and, when the browser allows it, by a perceptual hash, with counts and the earliest poster.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/nWayAudienceOverlap.user.js">N-Way Audience Overlap</a></td>
+<td>Compare the followers of three or more X accounts: every pairwise and all-way intersection, followers unique to each, Jaccard scores and the shared followers list.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/postingClock.user.js">Posting Clock</a></td>
+<td>Show when an account posts: an hour by weekday heatmap in your local time and in UTC, with counts and the most active window, from its profile or a from: search.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/quoteChainExplorer.user.js">Quote Chain Explorer</a></td>
+<td>Map how a post spread through quote posts: its quotes, then the quotes of those quotes up to a chosen depth, with timestamps, follower reach and views.</td>
+<td><code>x.com/*/status/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/quoteDunkMeter.user.js">Quote Dunk Meter</a></td>
+<td>Read the quote posts of one post and sort each into supportive, neutral or negative with a small word list, emoji cues and negation handling, then score the pile.</td>
+<td><code>x.com/*/status/*/quotes</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/ratioDetector.user.js">Ratio Detector</a></td>
+<td>Flag posts on any timeline, search or profile where replies or quotes outnumber likes by a factor you choose, ranked by ratio, with export.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/replyBotAudit.user.js">Reply Bot Audit</a></td>
+<td>Score every account replying under a post for bot-likeness from what X&#39;s own responses show, and report the share of likely bots with the reasons for each account.</td>
+<td><code>x.com/*/status/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/replyGuyFinder.user.js">Reply Guy Finder</a></td>
+<td>Find who replies to an account the most, from a to:handle search (optionally split into date slices) or from the conversations under its posts, as a leaderboard with first and last reply.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/searchDateSlicer.user.js">Search Date Slicer</a></td>
+<td>Get every result of an X search, past the result cap, by walking the query window by window with since/until dates and collecting each window to the end.</td>
+<td><code>x.com/search</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/viewsVsLikesOutliers.user.js">Views vs Likes Outliers</a></td>
+<td>Compute like/view and reply/view rates for the posts on a timeline and list the outliers both ways, high reach with low love and low reach with high love, using median and IQR fences.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/wordAndEmojiStats.user.js">Word and Emoji Stats</a></td>
+<td>Count the words, word pairs, emoji, hashtags and mentions an account or a search uses most, with stopwords removed for the languages you choose, plus average post length.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="archive-and-history">Archive and history</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/accountToEbook.user.js">Account to Ebook</a></td>
+<td>Collect an account&#39;s threads (chains of self-replies), stitch each one in order, and export them as a single HTML book with a table of contents, plus Markdown and JSON.</td>
+<td><code>x.com/*/with_replies</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/bookmarksToObsidian.user.js">Bookmarks to Obsidian</a></td>
+<td>Export your X bookmarks as an Obsidian-ready ZIP with one Markdown note per bookmark, YAML frontmatter, full text and media links, plus a single-file Markdown and JSON option.</td>
+<td><code>x.com/i/bookmarks</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/draftsExporter.user.js">Drafts Exporter</a></td>
+<td>Back up your unsent drafts and scheduled posts from the compose dialog as JSON and Markdown, without changing or sending anything.</td>
+<td><code>x.com/compose/post/unsent/drafts</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/grokHistoryExport.user.js">Grok History Export</a></td>
+<td>Export your Grok conversation list and the messages of each conversation as Markdown and JSON, read from the responses the Grok page loads.</td>
+<td><code>x.com/i/grok</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/likesGallery.user.js">Likes Gallery</a></td>
+<td>Collect the photos, GIFs and videos from the posts you liked and save them as one offline HTML gallery with a lightbox, author filter, search and links to each post.</td>
+<td><code>x.com/*/likes</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/mentionsArchive.user.js">Mentions Archive</a></td>
+<td>Collect every post that mentions an account from X&#39;s Latest search, optionally month by month to get past the result cap, with full text, author and exact metrics in JSON, CSV and Markdown.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/myRepliesArchive.user.js">My Replies Archive</a></td>
+<td>Archive every reply an account has made together with the post it answers, with optional in-page lookup of missing parents and JSON, CSV and Markdown export.</td>
+<td><code>x.com/*/with_replies</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/onThisDay.user.js">On This Day</a></td>
+<td>Find the posts an account made on today&#39;s month and day in every previous year, listed by year in a panel, with JSON and Markdown export.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/quoteArchive.user.js">Quote Archive</a></td>
+<td>Archive every post an account quote-posted, together with the quoted original, and export it as JSON, CSV or Markdown.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/xWrapped.user.js">X Wrapped</a></td>
+<td>Year in review for any account: walks its posts month by month through search and builds a summary card plus a downloadable HTML report with top posts, accounts, words and habits.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="creators-and-growth">Creators and growth</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/collabFinder.user.js">Collab Finder</a></td>
+<td>Rank the accounts that engage with you often and that you follow back, by how often they engage, their audience size bracket, and how much their bio overlaps with yours.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/earlyReplyRadar.user.js">Early Reply Radar</a></td>
+<td>Watch the big accounts in your niche (or one list) and see their posts from the last few minutes, sorted by how fast they are gaining engagement, so you can reply early.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followerLossByPost.user.js">Follower Loss by Post</a></td>
+<td>Keep follower-count snapshots of your profile together with your recent posts, then line up each drop or gain against the posts you made just before it.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/giveawayPicker.user.js">Giveaway Picker</a></td>
+<td>Collect giveaway entrants from the replies, quotes and reposts of one post, apply your rules, and draw winners with a published hash and a proof file anyone can check.</td>
+<td><code>x.com/*/status/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/lengthVsEngagement.user.js">Length vs Engagement</a></td>
+<td>See how post length, media type, links, hashtags, hour, weekday and thread vs single relate to engagement rate on your own posts, with medians per bucket and the best combinations.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/lostFans.user.js">Lost Fans</a></td>
+<td>Find people who used to like or reply to your posts often in an earlier period but have not engaged with anything you posted recently.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/milestoneAlerts.user.js">Milestone Alerts</a></td>
+<td>While your profile is open, get a notification and a sound when you reach a follower milestone or one of your recent posts crosses a view, like or repost milestone.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/questionMiner.user.js">Question Miner</a></td>
+<td>Pull the questions people ask in your niche out of a search, group them by shared keywords, and rank the groups by engagement so you can export them as content ideas.</td>
+<td><code>x.com/search</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/testimonialCollector.user.js">Testimonial Collector</a></td>
+<td>Search mentions of your product or brand, keep the positive ones, star the best, and export an embed-ready HTML snippet (plain blockquotes, no scripts) plus JSON.</td>
+<td><code>x.com/search</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="brands-and-events">Brands and events</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/complaintTriage.user.js">Complaint Triage</a></td>
+<td>Sort brand mentions into bug, billing, account access, feature request, praise or other with keyword rules you can edit, score urgency, and export a CSV for your support queue.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/hiringBoard.user.js">Hiring Board</a></td>
+<td>Collect job posts from searches like #hiring or &quot;we&#39;re hiring&quot; plus a role, pull out the role, company, location or remote, salary and links, and export a CSV or HTML job board.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/leadFinder.user.js">Lead Finder</a></td>
+<td>Search X for buying-intent posts in your niche (&quot;can anyone recommend&quot;, &quot;alternatives to&quot;), score how strong the intent is, drop duplicates and export a lead list.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/listCleaner.user.js">List Cleaner</a></td>
+<td>Find members of one of your Lists who have been silent for N days or match your rules, and remove them from the list, with a dry run by default.</td>
+<td><code>x.com/i/lists/*</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/listFromSearch.user.js">List From Search</a></td>
+<td>Add the authors of a search&#39;s results to one of your Lists, filtered by followers, verified, not already in the list and an exclude list, with a dry run by default.</td>
+<td><code>x.com/i/lists/*</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/liveEventDigest.user.js">Live Event Digest</a></td>
+<td>For an event hashtag, group posts by hour, pick the top posts of each hour by engagement and the most active accounts, and export the digest as Markdown, HTML or JSON.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/tweetWall.user.js">Tweet Wall</a></td>
+<td>Full-screen event wall for a hashtag or search: large cards with avatar, name, text and media, refreshed from the live search, with moderation and an approval queue.</td>
+<td><code>x.com/home</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="odd-and-fun">Odd and fun</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/languageFlashcards.user.js">Language Flashcards</a></td>
+<td>Turn real posts in a language you are learning into flashcards, using X&#39;s own &quot;Translate post&quot; result for the back, and export them for Anki as TSV or CSV.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/likesScreensaver.user.js">Likes Screensaver</a></td>
+<td>Collect the photos from your Likes or a List and play them as a full-screen slideshow with a slow Ken Burns pan, shuffle, and the author shown on hover.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/postCardImage.user.js">Post Card Image</a></td>
+<td>Turn a real post on the page into a clean PNG card with author, text, date and optional counts, in a light or dark theme, drawn from X&#39;s own data.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/quoteCollector.user.js">Quote Collector</a></td>
+<td>Keep a private collection of passages from posts: a small &quot;Save quote&quot; button on each post, or select text and press a shortcut, then search, tag and export.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/readAloud.user.js">Read Aloud</a></td>
+<td>Read the timeline aloud with your browser&#39;s built-in voices: author first, then the post, with the post being read highlighted and scrolled into view.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/remindMe.user.js">Remind Me</a></td>
+<td>Find posts that say &quot;remind me in 2 years&quot;, &quot;remind me next month&quot; or &quot;remind me on March 5&quot;, work out the due date, keep them, and show the ones that are due.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/timelineBingo.user.js">Timeline Bingo</a></td>
+<td>Build a 5x5 bingo card from the stock phrases of your timeline or a search, then watch new posts mark the squares for you and celebrate when you get a line.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/timelineToRss.user.js">Timeline to RSS</a></td>
+<td>Collect the posts of a profile, list or search and save them as an RSS 2.0 or Atom feed file you can import into any feed reader.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/tweetRoulette.user.js">Tweet Roulette</a></td>
+<td>Open a random old post from any account: the script picks a random month since the account joined, searches that month, and opens one of its posts in the app.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="block-mute-and-report">Block, mute and report</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/blockBots.user.js">Block Bot Accounts</a></td>
+<td>Detects &amp; blocks likely bot accounts based on heuristics.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/blockListManager.user.js">Block List Manager</a></td>
+<td>Block list import/export/sharing for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/manageMutedWords.user.js">Manage Muted Words</a></td>
+<td>Bulk-add or manage muted words for filtering your timeline.</td>
+<td><code>x.com/settings/muted_keywords</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/massBlock.user.js">Mass Block Users</a></td>
+<td>Block multiple accounts by username list. Also supports &quot;block from timeline&quot; mode: blocks every visible user on the current page (great for blocking spam replies). Dry-run, rate-limit detection, full result log with export.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/massUnblock.user.js">Mass Unblock Users</a></td>
+<td>Unblock all or selected users from your blocked list. Supports whitelist (keep-blocked), rate-limit detection, pause/resume, progress tracking, export.</td>
+<td><code>x.com/settings/blocked/all</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/massUnmute.user.js">Mass Unmute Users</a></td>
+<td>Unmute all or selected users from your muted list. Supports keep-muted filter, rate-limit detection, pause/resume, progress tracking, and export.</td>
+<td><code>x.com/settings/muted/all</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/muteByKeywords.user.js">Mute Users by Keywords</a></td>
+<td>Mutes users whose posts contain specified keywords.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/reportSpam.user.js">Report Spam Accounts</a></td>
+<td>Report multiple spam/bot accounts at once.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+</tbody></table>
+<h4 id="unfollow-and-clean-up">Unfollow and clean up</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/bulkDeleteTweets.user.js">Bulk Delete Tweets</a></td>
+<td>Delete your tweets by age, keyword, or engagement threshold. The #1 most-requested Twitter automation feature.</td>
+<td><code>x.com/*</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/clearAllBookmarks.user.js">Clear All Bookmarks</a></td>
+<td>Remove all bookmarked posts. Tries the built-in &quot;Clear All&quot; button first, then falls back to individual removal. Supports keyword keep-filters, rate-limit detection, pause/resume, full export.</td>
+<td><code>x.com/i/bookmarks</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/clearAllReposts.user.js">Clear All Reposts (Unretweet All)</a></td>
+<td>Remove all reposts/retweets from your profile. Supports filters (keyword, date range), rate-limit detection, pause/resume/abort, and full export.</td>
+<td><code>x.com/*</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/protectActiveUsers.user.js">Don&#39;t Unfollow Active Users</a></td>
+<td>Protect users who have engaged with your content from being unfollowed.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/leaveAllCommunities.user.js">Leave All Communities</a></td>
+<td>Leave all X Communities you&#39;ve joined. Navigates into each community, clicks &quot;Leave&quot;, and returns. Supports whitelist, rate-limit detection, pause/resume, and persistence across page reloads.</td>
+<td><code>x.com/*/communities</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/removeFollowers.user.js">Remove Followers (Soft-Block)</a></td>
+<td>Remove specific or all followers using the soft-block technique (block → unblock). Includes smart filtering: remove bots, low-quality, or inactive followers based on heuristics.</td>
+<td><code>x.com/*/followers</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/smartUnfollow.user.js">Smart Unfollow (Time-Based)</a></td>
+<td>Unfollows users who didn&#39;t follow you back within X days.</td>
+<td><code>x.com/*/following</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/unfollowEveryone.user.js">Unfollow Everyone</a></td>
+<td>Unfollow every account you follow on X/Twitter.</td>
+<td><code>x.com/*/following</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/unfollowback.user.js">Unfollow Non-Followers</a></td>
+<td>Unfollow accounts that do NOT follow you back. Detects &quot;Follows you&quot; badge per user cell and only unfollows those missing it. Whitelist protection, dry-run, rate-limit detection, pause/resume, full export of unfollowed list.</td>
+<td><code>x.com/*/following</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/unfollowWDFBLog.user.js">Unfollow Non-Followers with Full Log</a></td>
+<td>Unfollow accounts that don&#39;t follow back, with comprehensive logging: username, display name, follower count, bio, timestamp. Downloads both JSON and CSV. Designed for auditing who you unfollowed and why.</td>
+<td><code>x.com/*/following</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/unlikeAllPosts.user.js">Unlike All Posts</a></td>
+<td>Unlike every post in your Likes tab. Supports keyword filters, date-based filters, max cap, rate-limit detection, pause/resume, and exports a log of unliked posts.</td>
+<td><code>x.com/*/likes</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+</tbody></table>
+<h4 id="followers-and-audience">Followers and audience</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/audienceDemographics.user.js">Audience Demographics Analyzer</a></td>
+<td>Analyze your followers&#39; demographics by scraping visible profile data: bio keywords, locations, account age, verified status, engagement level, and content niches. Builds a comprehensive audience profile without API access.</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/audienceOverlap.user.js">Audience Overlap Analyzer</a></td>
+<td>Compare the follower lists of two X/Twitter accounts to find shared followers, unique-to-each audiences, and overlap percentage. Useful for identifying collaboration opportunities, competitor analysis, and audience expansion targets.</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/auditFollowers.user.js">Audit Followers</a></td>
+<td>Analyze your followers: find fakes, bots, inactive accounts.</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/continuousMonitor.user.js">Continuous Monitor</a></td>
+<td>Auto-refresh monitoring for followers/following changes.</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/detectUnfollowers.user.js">Detect Unfollowers</a></td>
+<td>Find out who unfollowed you on X (Twitter).</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followRatioManager.user.js">Follow Ratio Manager</a></td>
+<td>Monitor and manage your follow/following ratio. Scrapes follower and following counts, calculates your ratio, tracks it over time in localStorage, identifies who to unfollow to improve your ratio, and provides actionable recommendations.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followerGrowthTracker.user.js">Follower Growth Tracker</a></td>
+<td>Track follower count over time, detect growth/loss trends, and calculate velocity. Stores snapshots in localStorage for long-term historical analysis.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followerTools.user.js">Follower Tools</a></td>
+<td>Advanced follower tools for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/monitorAccount.user.js">Monitor Account</a></td>
+<td>Track follows/unfollows on ANY public X (Twitter) account.</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/newFollowersAlert.user.js">New Followers Alert</a></td>
+<td>Get notified when you gain new followers.</td>
+<td><code>x.com/*/followers</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/welcomeNewFollowers.user.js">Welcome New Followers</a></td>
+<td>Automatically send DM welcome messages to new followers. Monitors the followers list, detects new ones via localStorage diff, and sends a personalized greeting. Rate-limited to avoid spam.</td>
+<td><code>x.com/*/followers</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+</tbody></table>
+<h4 id="analytics">Analytics</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/accountHealthMonitor.user.js">Account Health Monitor</a></td>
+<td>Comprehensive health check for your X/Twitter account. Generates a composite health score (0-100) across engagement, growth, content quality, and risk factors.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/bestTimeToPost.user.js">Best Time to Post</a></td>
+<td>Analyze your posting history to find optimal posting times.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/competitorAnalysis.user.js">Competitor Analysis</a></td>
+<td>Compare engagement, follower counts, and posting patterns of multiple accounts.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/engagementAnalytics.user.js">Engagement Analytics</a></td>
+<td>Analyze engagement metrics across your recent posts.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/engagementLeaderboard.user.js">Engagement Leaderboard</a></td>
+<td>Analyze who engages with your tweets the most. Scrapes your recent tweets to build a leaderboard of top repliers, likers, and retweeters. Exports a VIP list for relationship building. Identifies superfans, dormant followers, and engagement tiers.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/hashtagAnalytics.user.js">Hashtag Analytics</a></td>
+<td>Analyze performance and trends for specific hashtags.</td>
+<td><code>x.com/search</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/keywordMonitor.user.js">Keyword Monitor &amp; Alerts</a></td>
+<td>Monitor any X/Twitter search for keyword mentions in real-time. Scrapes search results, detects new tweets matching your keywords, tracks mention frequency, identifies top mentioners, and persists history in localStorage. Supports auto-refresh intervals and engagement threshold filters.</td>
+<td><code>x.com/search</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/shadowbanChecker.user.js">Shadowban Checker</a></td>
+<td>Check if your X/Twitter account is shadowbanned. Tests: search ban, ghost ban, reply deboosting, suggestion ban, and media visibility.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/trendingTopicMonitor.user.js">Trending Topic Monitor</a></td>
+<td>Scrape and monitor X/Twitter trending topics in real-time. Tracks trend velocity (rising/falling), categorizes by niche, detects opportunities, persists history in localStorage for comparison, and alerts on trends matching your keywords.</td>
+<td><code>x.com/explore/tabs/trending</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/tweetABTester.user.js">Tweet A/B Tester</a></td>
+<td>A/B test tweet performance. Post two variations of a tweet, track their engagement over time, and determine a statistical winner. Persists test data in localStorage. Supports multiple concurrent tests with unique IDs.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/tweetPerformance.user.js">Tweet Performance Comparator</a></td>
+<td>Compare the performance of your recent tweets side by side. Ranks by engagement rate, identifies patterns in your best/worst posts, analyzes optimal posting characteristics (length, media, hashtags, time of day).</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/tweetScheduleOptimizer.user.js">Tweet Schedule Optimizer</a></td>
+<td>Analyzes your historical tweet performance by time of day and day of week, then generates a personalized optimal posting schedule. Uses weighted scoring across engagement rate, reply ratio, and retweet ratio to surface the best time slots for maximum reach.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/sentimentAnalyzer.user.js">Tweet Sentiment Analyzer</a></td>
+<td>Analyze the sentiment of your recent tweets, mentions, or any visible timeline. Categorizes posts as positive/negative/neutral using a battle-tested lexicon-based approach. Shows trends, toxicity flags, and emotional distribution.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/viewAnalytics.user.js">View Analytics (Premium)</a></td>
+<td>Navigate to analytics dashboard, scrape impressions/engagements/followers, and export data.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/viralTweetDetector.user.js">Viral Tweet Detector</a></td>
+<td>Scan any timeline and identify tweets going viral in real-time. Calculates velocity (engagement/hour) and flags tweets with abnormally high engagement relative to the author&#39;s follower count.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="messages">Messages</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedDM.user.js">Advanced DM</a></td>
+<td>Advanced Direct Message features for X/Twitter.</td>
+<td><code>x.com/messages</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/dmCalls.user.js">DM Audio &amp; Video Calls</a></td>
+<td>Navigate to a DM conversation and initiate audio or video calls on X/Twitter.</td>
+<td><code>x.com/messages</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/encryptedDM.user.js">Encrypted Direct Messages</a></td>
+<td>Enable encrypted DM mode, send encrypted messages, and check encryption status on X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/groupDM.user.js">Group Direct Messages</a></td>
+<td>Create group DM conversations and send messages to multiple users at once on X/Twitter.</td>
+<td><code>x.com/messages</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/sendDirectMessage.user.js">Send Direct Messages</a></td>
+<td>Send personalized DMs to a list of users.</td>
+<td><code>x.com/messages</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+</tbody></table>
+<h4 id="communities-and-spaces">Communities and Spaces</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedSpaces.user.js">Advanced Spaces</a></td>
+<td>Advanced Spaces features for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/communityManager.user.js">Community Manager</a></td>
+<td>Community management for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/communityNotes.user.js">Community Notes</a></td>
+<td>View and contribute to Community Notes on posts, rate existing notes, and browse noted tweets.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/createCommunity.user.js">Create Communities</a></td>
+<td>Create a new X Community with name, description, rules, and initial settings.</td>
+<td><code>x.com/communities</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/hostSpace.user.js">Host / Start a Space</a></td>
+<td>Start a new X Space with title, topic, and optional recording and scheduling configuration.</td>
+<td><code>x.com/home</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/joinSpace.user.js">Join a Space</a></td>
+<td>Find and join live X Spaces by topic, keyword, or specific host username.</td>
+<td><code>x.com/search</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/joinCommunities.user.js">Join Communities</a></td>
+<td>Discover and join X communities based on keywords.</td>
+<td><code>x.com/i/communities/suggested</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/manageCommunity.user.js">Manage Communities</a></td>
+<td>Manage X Community members, roles, settings, pin posts, and update rules.</td>
+<td><code>x.com/i/communities/*</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/scrapeSpaces.user.js">Scrape Spaces (Audio/Video Broadcasts)</a></td>
+<td>Find and collect metadata about X Spaces.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="follow-and-grow">Follow and grow</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/algorithmBuilder.user.js">Algorithm Builder</a></td>
+<td>24/7 automation that builds up your X algorithm around specific topics/niches.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/algorithmTrainer.user.js">Algorithm Trainer</a></td>
+<td>Trains your X/Twitter algorithm by simulating natural browsing behavior.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followList.user.js">Follow &amp; Manage Lists</a></td>
+<td>Follow/unfollow X Lists, pin lists to your timeline, and browse list feeds.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followAccount.user.js">Follow Accounts</a></td>
+<td>Follow a list of specific usernames, navigating to each profile.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followTargetUsers.user.js">Follow Followers/Following of Target Users</a></td>
+<td>Follow the followers or following of any target account.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/followEngagers.user.js">Follow Likers &amp; Commenters</a></td>
+<td>Find users who engage with specific posts and follow them.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/growthSuite.user.js">Growth Automation Suite</a></td>
+<td>All-in-one growth automation combining:.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/keywordFollow.user.js">Keyword Search &amp; Follow</a></td>
+<td>Keyword Search &amp; Follow.</td>
+<td><code>x.com/search</code></td>
+<td>yes, no dry run</td>
+</tr>
+</tbody></table>
+<h4 id="engagement">Engagement</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/autoCommenter.user.js">Auto Commenter</a></td>
+<td>Monitors a user&#39;s profile for new posts and auto-comments.</td>
+<td><code>x.com/*</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/autoRepost.user.js">Auto Repost (Retweet)</a></td>
+<td>Automatically repost tweets matching keywords or from specific users.</td>
+<td><code>x.com/home</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/autoPlugReplies.user.js">Auto-Plug Replies</a></td>
+<td>Automatically reply to your own tweets that go viral with a &quot;plug&quot; (link, CTA, product pitch). Monitors your recent tweets for engagement spikes, and when a tweet exceeds a threshold, posts a follow-up reply to capitalize on the visibility.</td>
+<td><code>x.com/*</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/autoReply.user.js">Auto-Reply / Auto-Respond</a></td>
+<td>Automatically reply to tweets matching filters. Monitors timeline/search and posts contextual replies.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/customerService.user.js">Customer Service Bot</a></td>
+<td>Automate customer service responses on X for business accounts.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/engagementBooster.user.js">Engagement Booster</a></td>
+<td>Systematically engage with tweets from target accounts to boost mutual engagement. Features a floating control panel, smart engagement scoring, retweet &amp; bookmark support, drip scheduling, undo rollback, persistent session history, and speed presets. Works standalone or with core.js.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/likePost.user.js">Like Posts</a></td>
+<td>Like specific posts by URL or like visible posts matching keywords.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/mentionUsers.user.js">Mention Users in Posts</a></td>
+<td>Compose a post mentioning multiple users with auto @mentions.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/postInteractions.user.js">Post Interactions</a></td>
+<td>Post interaction tools for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/quoteTweetAutomation.user.js">Quote Tweet Automation</a></td>
+<td>Auto-retweet with quote using customizable templates. Scrape tweets from a timeline/search and quote-RT them with personalized commentary. Supports keyword targeting, skip filters, template rotation, and human-like delays.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/repostPost.user.js">Repost (Retweet) Posts</a></td>
+<td>Repost specific posts by URL or bulk repost from search/timeline.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/autoLiker.user.js">Timeline Auto-Liker</a></td>
+<td>Timeline Auto-Liker.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+</tbody></table>
+<h4 id="posting-and-content">Posting and content</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/contentCalendar.user.js">Content Calendar &amp; Tweet Scheduler</a></td>
+<td>Plan and visualize your posting schedule. Tracks tweet frequency by day/hour, identifies posting gaps, suggests optimal posting times based on historical engagement, and manages a localStorage- persisted content queue.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/contentRepurposer.user.js">Content Repurposer</a></td>
+<td>Transform existing tweets into new content formats. Convert single tweets → threads, threads → single tweets, long tweets → tweet storms, tweets → blog outlines, tweets → quote-tweet templates. Maximize content ROI by repurposing your top-performing posts.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/createPoll.user.js">Create Poll</a></td>
+<td>Create a poll tweet programmatically.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/editPost.user.js">Edit Post &amp; Undo Post</a></td>
+<td>Edit an existing post or undo a recently posted tweet (Premium feature, 30s window).</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/mediaStudio.user.js">Media Studio</a></td>
+<td>Media Studio automation for X/Twitter.</td>
+<td><code>studio.x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/pinTweetManager.user.js">Pin Tweet Manager</a></td>
+<td>Pin/unpin tweets, auto-rotate pinned content, and pin your best-performing tweet.</td>
+<td><code>x.com/*</code></td>
+<td>yes, dry run off by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/postAdvanced.user.js">Post Advanced</a></td>
+<td>Advanced post features for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/postThread.user.js">Post Thread</a></td>
+<td>Compose and post a thread of connected tweets.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/schedulePosts.user.js">Schedule Posts</a></td>
+<td>Queue multiple posts to be published at specified times.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/textFormatting.user.js">Text Formatting Helper for X</a></td>
+<td>Format text with bold, italic, strikethrough, monospace using Unicode characters.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/threadComposer.user.js">Thread Composer &amp; Publisher</a></td>
+<td>Compose and publish Twitter/X threads from the browser console. Manages multi-tweet threads with character counting, auto-numbering, preview mode, draft persistence (localStorage), and sequential posting with human-like delays.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/videoCaptions.user.js">Video Captions Uploader</a></td>
+<td>Add captions/subtitles to a video when composing a tweet.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+</tbody></table>
+<h4 id="scrape-and-export">Scrape and export</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/backupAccount.user.js">Backup Account Data</a></td>
+<td>Scrape and download your profile, tweets, likes, bookmarks, following/followers.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/downloadAccountData.user.js">Download Account Data</a></td>
+<td>Trigger Twitter&#39;s built-in data download and monitor progress.</td>
+<td><code>x.com/settings/download_your_data</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/linkScraper.user.js">Link Scraper</a></td>
+<td>Extracts all links shared by a specific user.</td>
+<td><code>x.com/*</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/qrCodeSharing.user.js">QR Code Profile Sharing</a></td>
+<td>Generate a shareable QR code for any X profile.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/shareEmbed.user.js">Share &amp; Embed Posts</a></td>
+<td>Copy post links, get embed codes, or bulk copy links from timeline.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/timelineScraper.user.js">Timeline Scraper</a></td>
+<td>Timeline scraping tools for X/Twitter.</td>
+<td><code>x.com/home</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/timelineViewer.user.js">Timeline Viewer</a></td>
+<td>Switch between For You / Following timelines, auto-scroll and collect posts, and export data.</td>
+<td><code>x.com/home</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/videoDownloaderBrowser.user.js">Video Downloader Browser</a></td>
+<td>Download videos from X/Twitter posts in browser.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="lists-bookmarks-and-search">Lists, bookmarks and search</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedLists.user.js">Advanced Lists</a></td>
+<td>Advanced list management for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/bookmarkOrganizer.user.js">Bookmark Organizer</a></td>
+<td>Organize bookmarks into folders (Premium feature).</td>
+<td><code>x.com/i/bookmarks</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/listManager.user.js">Manage Lists</a></td>
+<td>Create, manage, and populate X lists programmatically.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/saveSearch.user.js">Save Searches</a></td>
+<td>Save the current search query, list saved searches, and manage your saved search collection on X/Twitter.</td>
+<td><code>x.com/search</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/savedSearchManager.user.js">Saved Search Manager</a></td>
+<td>Saved search and discovery tools for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/topicManager.user.js">Topic Manager</a></td>
+<td>Browse, follow, and unfollow X Topics. Manage your followed topics list and discover new ones.</td>
+<td><code>x.com/i/topics</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+</tbody></table>
+<h4 id="automation-toolkit">Automation toolkit</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/actions.user.js">Actions</a></td>
+<td>XActions Actions Library - Complete X/Twitter Actions.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/controlPanel.user.js">Control Panel</a></td>
+<td>XActions Control Panel: Floating UI for Browser Automations.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/multiAccount.user.js">Multi-Account Manager</a></td>
+<td>Manages multiple X accounts for automation.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/quotaSupervisor.user.js">Quota Supervisor</a></td>
+<td>Sophisticated rate limiting and action management to protect your account.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/sessionLogger.user.js">Session Logger &amp; Analytics</a></td>
+<td>Track all automation actions and generate reports.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+</tbody></table>
+<h4 id="account-settings-and-premium">Account, settings and Premium</h4>
+<table>
+<thead>
+<tr>
+<th>Install</th>
+<th>What it does</th>
+<th>Run it on</th>
+<th>Acts on your account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/accountMisc.user.js">Account Misc</a></td>
+<td>Miscellaneous account tools for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/adCampaignManager.user.js">Ad Campaign Manager</a></td>
+<td>Ad campaign management for X/Twitter.</td>
+<td><code>ads.x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedCreator.user.js">Advanced Creator</a></td>
+<td>Advanced creator monetization for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedGrok.user.js">Advanced Grok</a></td>
+<td>Advanced Grok AI features for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedNotifications.user.js">Advanced Notifications</a></td>
+<td>Advanced notification management for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedPremium.user.js">Advanced Premium</a></td>
+<td>Advanced Premium features for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedProfile.user.js">Advanced Profile</a></td>
+<td>Advanced profile management for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/advancedSettings.user.js">Advanced Settings</a></td>
+<td>Advanced settings and privacy management for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/adsManager.user.js">Business Ads &amp; Campaigns</a></td>
+<td>Navigate to ads dashboard, create campaigns, boost posts, and view campaign analytics.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/creatorSubscriptions.user.js">Creator Subscriptions &amp; Revenue Sharing</a></td>
+<td>Setup creator subscriptions, configure tiers, view subscriber analytics, and enroll in revenue sharing.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/delegateAccess.user.js">Delegate Access</a></td>
+<td>Manage delegate access for your account: add/remove delegates and configure permissions.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/idVerification.user.js">ID Verification</a></td>
+<td>ID Verification management for X/Twitter.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/premiumGifting.user.js">Premium Gifting</a></td>
+<td>Gift an X Premium subscription to another user from their profile.</td>
+<td><code>x.com/*</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/subscribePremium.user.js">Subscribe to X Premium</a></td>
+<td>Navigate to Premium subscription page, compare tiers, check status, and guide through signup.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/updateProfile.user.js">Update Profile</a></td>
+<td>Programmatically update your bio, display name, location, website.</td>
+<td><code>x.com (any page)</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/uploadContacts.user.js">Upload Contacts</a></td>
+<td>Navigate to the contact upload page on X/Twitter and trigger the contact sync / upload flow.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, dry run on by default</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/verifiedOnly.user.js">Verified-Only Replies</a></td>
+<td>Toggle &quot;only verified users can reply&quot; on your posts and check verification status.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/xPro.user.js">X Pro (TweetDeck)</a></td>
+<td>Navigate to X Pro / TweetDeck, setup monitoring columns, and multi-column view helpers.</td>
+<td><code>x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+<tr>
+<td><a target="_blank" rel="noopener noreferrer" href="https://github.com/authrain-cloud-abdullahformuli/XActions/releases/latest/download/xProManager.user.js">X Pro Manager</a></td>
+<td>X Pro (TweetDeck) automation for X/Twitter.</td>
+<td><code>pro.x.com (any page)</code></td>
+<td>yes, no dry run</td>
+</tr>
+</tbody></table>
+<!-- AUTOGEN:USERSCRIPTS end --><hr>
+<h2 id="start-in-dry-run">Start in dry-run</h2>
+<p>Every destructive script ships with <code>dryRun: true</code> at the top of its <code>CONFIG</code>
+block. In that mode it walks the page, logs exactly what it <em>would</em> do, and
+changes nothing:</p>
+<pre><code class="language-js">const CONFIG = {
+  maxUnfollows: Infinity,   // Cap total unfollows (set to e.g. 50 for testing)
+  whitelist: [],            // Usernames to never unfollow (without @)
+  dryRun: true,             // Preview without acting — SET FALSE TO RUN
+  delay: 2000,              // ms between unfollows
+  scrollDelay: 2000,        // ms to wait after scroll
+  maxEmptyScrolls: 6,       // Give up after N scrolls with no new users
+  exportOnComplete: true,   // Auto-download JSON results
+};
+</code></pre>
+<p>Run it once as-is, read the output, then set <code>dryRun: false</code> and run it again.
+Skipping this step is how people unfollow accounts they meant to keep.</p>
+<h3 id="the-settings-worth-changing">The settings worth changing</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Why you would change it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dryRun</code></td>
+<td><code>true</code> to preview, <code>false</code> to act. Always preview first.</td>
+</tr>
+<tr>
+<td><code>whitelist</code></td>
+<td>Usernames to never touch. Add friends, clients, and your alt account before a bulk run.</td>
+</tr>
+<tr>
+<td><code>maxUnfollows</code></td>
+<td>Cap the run. Start at <code>50</code> to see how X reacts to your account before letting it loose.</td>
+</tr>
+<tr>
+<td><code>delay</code></td>
+<td>Milliseconds between actions. Lower is faster and likelier to hit a rate limit. See below.</td>
+</tr>
+<tr>
+<td><code>exportOnComplete</code></td>
+<td>Downloads a JSON record of everything the script did. Keep this on.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="rate-limits-and-not-getting-locked-out">Rate limits, and not getting locked out</h2>
+<p>X does not publish its automation limits, and they differ by account age,
+follower count, and verification status. What holds in practice:</p>
+<ul>
+<li><strong>Keep <code>delay</code> at 2000ms or higher.</strong> The defaults in this repo are chosen to
+look like a fast human rather than a script.</li>
+<li><strong>Stay under a few hundred write actions per day.</strong> Unfollows, follows, likes,
+and deletes all draw on the same budget.</li>
+<li><strong>Stop when actions start failing silently.</strong> A button that no longer responds
+means you are being throttled. Continuing turns a soft throttle into a
+temporary lock.</li>
+<li><strong>Spread big jobs over days.</strong> A 5,000-account cleanup is a week of runs, not
+an afternoon.</li>
+</ul>
+<p>Scripts print their progress as they go. If the count stops climbing while the
+page keeps scrolling, stop the run.</p>
+<h3 id="stopping-a-run">Stopping a run</h3>
+<p>Reload the page. Every script is scoped to the page it runs on and holds no
+state elsewhere, so a refresh ends it immediately. Scripts with
+<code>exportOnComplete</code> write their JSON when they finish normally, so a run you
+abort early will not produce one.</p>
+<hr>
+<h2 id="sweeping-a-whole-profile">Sweeping a whole profile</h2>
+<p><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/engageProfile.js"><code>engageProfile.js</code></a> is the one to reach for when
+you want to like, repost, and reply to everything an account has posted. It
+opens a floating panel, walks the profile to the end, verifies each action
+against the DOM, rests every 20 posts, backs off when X pushes back, and
+remembers what it did so a reload resumes. Replies come from your templates or
+from an LLM given a one-line brief; Grok works straight from the console, other
+providers need the extension. Details in <a href="/docs/guides/engage">engage.md</a>.</p>
+<h2 id="command-line-and-library-alternatives">Command line and library alternatives</h2>
+<p>The same jobs are available with more control from the CLI and the Node.js
+library, which stream results, resume, and export to CSV or Google Sheets:</p>
+<pre><code class="language-bash">npx xactions profile nasa
+npx xactions non-followers YOUR_USERNAME
+npx xactions tweets nasa --limit 200 --output tweets.csv
+</code></pre>
+<p>See the <a href="/docs/guides/cli-reference">CLI reference</a>, the <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/tree/main/examples">examples</a>, and the
+<a href="/docs/guides/getting-started">getting started guide</a>.</p>
+<hr>
+<h2 id="the-catalog">The catalog</h2>
+<!-- AUTOGEN:SCRIPTS start --><p><em>97 scripts. Generated by <code>npm run docs:scripts</code> from the header of each file in <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/tree/main/scripts"><code>scripts/</code></a>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+<th>Run it on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/accountHealthMonitor.js"><code>accountHealthMonitor</code></a></td>
+<td>Computing a 0-100 account health score</td>
+<td><code>x.com/USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/algorithmBuilder.js"><code>algorithmBuilder</code></a></td>
+<td>Training X&#39;s algorithm by engaging with niche content</td>
+<td><code>x.com/home or x.com/search</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/articlePublisher.js"><code>articlePublisher</code></a></td>
+<td>Publishing long-form articles on X (Premium+ required)</td>
+<td><code>x.com/compose/article</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/audienceDemographics.js"><code>audienceDemographics</code></a></td>
+<td>Analyzing follower bios, niches, locations, verified status</td>
+<td><code>x.com/USERNAME/followers</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/audienceOverlap.js"><code>audienceOverlap</code></a></td>
+<td>Analyzing shared followers between X accounts</td>
+<td><code>x.com/ACCOUNT/followers</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/auditFollowers.js"><code>auditFollowers</code></a></td>
+<td>Auditing follower quality on X/Twitter</td>
+<td><code>x.com/USERNAME/followers</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/autoEngage.js"><code>autoEngage</code></a></td>
+<td>Automated engagement on X/Twitter</td>
+<td><code>x.com/home or any feed</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/autoPlugReplies.js"><code>autoPlugReplies</code></a></td>
+<td>Auto-replying to your viral tweets with a plug</td>
+<td><code>x.com/YOUR_USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/autoReply.js"><code>autoReply</code></a></td>
+<td>Auto-replying to tweets matching keyword triggers</td>
+<td><code>x.com/home or any timeline/search</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/autoRepost.js"><code>autoRepost</code></a></td>
+<td>Auto-reposting tweets matching keywords or users</td>
+<td><code>x.com/home or any timeline/search</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/backupAccount.js"><code>backupAccount</code></a></td>
+<td>Backing up your X/Twitter profile and tweets as JSON</td>
+<td><code>x.com/YOUR_USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/bestTimeToPost.js"><code>bestTimeToPost</code></a></td>
+<td>Finding optimal posting times via engagement heatmap</td>
+<td><code>x.com/USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/blockBots.js"><code>blockBots</code></a></td>
+<td>Detecting and blocking bot accounts on X/Twitter</td>
+<td><code>x.com/USERNAME/followers</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/bookmarkManager.js"><code>bookmarkManager</code></a></td>
+<td>Exporting and clearing bookmarks on X/Twitter</td>
+<td><code>x.com/i/bookmarks</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/bookmarkOrganizer.js"><code>bookmarkOrganizer</code></a></td>
+<td>Categorizing bookmarks by keywords on X/Twitter</td>
+<td><code>x.com/i/bookmarks</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/bulkDeleteTweets.js"><code>bulkDeleteTweets</code></a></td>
+<td>Bulk deleting tweets with filters</td>
+<td><code>x.com/YOUR_USERNAME (your profile)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/businessAnalytics.js"><code>businessAnalytics</code></a></td>
+<td>X/Twitter business analytics and brand monitoring</td>
+<td><code>x.com or business.x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/businessTools.js"><code>businessTools</code></a></td>
+<td>Brand mention monitoring and sentiment analysis</td>
+<td><code>x.com/search or any timeline</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/clearAllBookmarks.js"><code>clearAllBookmarks</code></a></td>
+<td>Clearing all bookmarks on X/Twitter</td>
+<td><code>x.com/i/bookmarks</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/clearAllReposts.js"><code>clearAllReposts</code></a></td>
+<td>Removing all reposts/retweets from your profile</td>
+<td><code>x.com/YOUR_USERNAME (your profile)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/competitorAnalysis.js"><code>competitorAnalysis</code></a></td>
+<td>Comparing competitor account stats and engagement</td>
+<td><code>x.com (any page)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/contentCalendar.js"><code>contentCalendar</code></a></td>
+<td>Analyzing posting patterns and schedule visualization</td>
+<td><code>x.com/USERNAME (your profile)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/contentRepurposer.js"><code>contentRepurposer</code></a></td>
+<td>Repurposing top tweets into threads, storms, blog outlines</td>
+<td><code>x.com/YOUR_USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/continuousMonitor.js"><code>continuousMonitor</code></a></td>
+<td>Continuous auto-refresh monitoring of followers/following</td>
+<td><code>x.com/USERNAME/followers or /following</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/createPoll.js"><code>createPoll</code></a></td>
+<td>Creating a poll tweet on X/Twitter</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/creatorStudio.js"><code>creatorStudio</code></a></td>
+<td>Analyzing account analytics and content performance</td>
+<td><code>x.com/USERNAME (your profile)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/detectUnfollowers.js"><code>detectUnfollowers</code></a></td>
+<td>Detecting who unfollowed you on X/Twitter</td>
+<td><code>x.com/USERNAME/followers</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/discoveryExplore.js"><code>discoveryExplore</code></a></td>
+<td>Scraping trending topics and search results on X/Twitter</td>
+<td><code>x.com/explore</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/dmExporter.js"><code>dmExporter</code></a></td>
+<td>Browser console script to export X/Twitter DM conversations</td>
+<td><code>x.com/messages</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/dmManager.js"><code>dmManager</code></a></td>
+<td>Sending DMs and exporting conversations on X/Twitter</td>
+<td><code>x.com/messages</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/downloadAccountData.js"><code>downloadAccountData</code></a></td>
+<td>Triggering X/Twitter&#39;s official data archive download</td>
+<td><code>x.com/settings/download_your_data</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/editProfile.js"><code>editProfile</code></a></td>
+<td>Browser console script to update X/Twitter profile fields</td>
+<td><code>x.com/settings/profile</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/engagementAnalytics.js"><code>engagementAnalytics</code></a></td>
+<td>Scraping engagement metrics from a profile</td>
+<td><code>x.com/USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/engagementBooster.js"><code>engagementBooster</code></a></td>
+<td>Boosting engagement — like &amp; reply to matching tweets</td>
+<td><code>x.com/home or any timeline/search</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/engagementLeaderboard.js"><code>engagementLeaderboard</code></a></td>
+<td>Tracking who engages most with your content</td>
+<td><code>x.com/YOUR_USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/engagementManager.js"><code>engagementManager</code></a></td>
+<td>Liking, bookmarking, or replying to visible tweets</td>
+<td><code>x.com/home or any timeline</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/engageProfile.js"><code>engageProfile</code></a></td>
+<td>Like, repost, and comment on every post in a feed: a profile, a search, a list, a hashtag, or home</td>
+<td><code>x.com/USERNAME, a search, a list, a hashtag, or x.com/home</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/followerGrowthTracker.js"><code>followerGrowthTracker</code></a></td>
+<td>Tracking follower growth over time on X/Twitter</td>
+<td><code>x.com/USERNAME (any profile page)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/followRatioManager.js"><code>followRatioManager</code></a></td>
+<td>Analyzing and optimizing your follow/following ratio</td>
+<td><code>x.com/YOUR_USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/grokIntegration.js"><code>grokIntegration</code></a></td>
+<td>Interacting with Grok AI on X</td>
+<td><code>x.com/i/grok</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/hashtagAnalytics.js"><code>hashtagAnalytics</code></a></td>
+<td>Analyzing hashtag frequency and engagement</td>
+<td><code>x.com/search or any timeline</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/joinCommunities.js"><code>joinCommunities</code></a></td>
+<td>Discovering and joining X communities by keyword</td>
+<td><code>x.com/i/communities/suggested</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/keywordLiker.js"><code>keywordLiker</code></a></td>
+<td>Like only posts containing specific keywords — with a prompt input box</td>
+<td><code>x.com/home or any feed/search page</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/keywordMonitor.js"><code>keywordMonitor</code></a></td>
+<td>Monitoring timeline keywords and alerting on matches</td>
+<td><code>x.com/search?q=keyword or x.com/home</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/leaveAllCommunities.js"><code>leaveAllCommunities</code></a></td>
+<td>Leaving all X communities</td>
+<td><code>x.com/USERNAME/communities</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/listManager.js"><code>listManager</code></a></td>
+<td>Creating and managing X/Twitter lists</td>
+<td><code>x.com/i/lists</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/manageBookmarks.js"><code>manageBookmarks</code></a></td>
+<td>Browser console script to export and manage X/Twitter bookmarks</td>
+<td><code>x.com/i/bookmarks</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/manageLists.js"><code>manageLists</code></a></td>
+<td>Browser console script to manage X/Twitter Lists</td>
+<td><code>x.com/i/lists</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/manageMutedWords.js"><code>manageMutedWords</code></a></td>
+<td>Bulk-adding muted words on X/Twitter</td>
+<td><code>x.com/settings/muted_keywords</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/manageNotifications.js"><code>manageNotifications</code></a></td>
+<td>Browser console script to scrape and manage X/Twitter notifications</td>
+<td><code>x.com/notifications</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/manageSettings.js"><code>manageSettings</code></a></td>
+<td>Browser console script to export and audit X/Twitter settings</td>
+<td><code>x.com/settings</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/massBlock.js"><code>massBlock</code></a></td>
+<td>Mass blocking users on X/Twitter</td>
+<td><code>x.com (followers, following, search, or any page with user cells)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/massUnblock.js"><code>massUnblock</code></a></td>
+<td>Mass unblocking users on X/Twitter</td>
+<td><code>x.com/settings/blocked</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/massUnmute.js"><code>massUnmute</code></a></td>
+<td>Mass unmuting users on X/Twitter</td>
+<td><code>x.com/settings/muted</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/monitorAccount.js"><code>monitorAccount</code></a></td>
+<td>Tracking follows/unfollows on any public account</td>
+<td><code>x.com/USERNAME/followers or /following</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/multiAccountTimelineLiker.js"><code>multiAccountTimelineLiker</code></a></td>
+<td>Like the entire timeline of multiple X accounts in sequence</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/muteByKeywords.js"><code>muteByKeywords</code></a></td>
+<td>Muting users by tweet keywords on X/Twitter</td>
+<td><code>x.com (any timeline or search page)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/naturalFlow.js"><code>naturalFlow</code></a></td>
+<td>Simulate a natural browsing session: scroll, like, reply, retweet, follow, and check notifications on a human rhythm</td>
+<td><code>x.com/home</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/newFollowersAlert.js"><code>newFollowersAlert</code></a></td>
+<td>Detecting new followers on X/Twitter</td>
+<td><code>x.com/USERNAME/followers</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/notificationManager.js"><code>notificationManager</code></a></td>
+<td>Scraping and filtering notifications on X/Twitter</td>
+<td><code>x.com/notifications</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/personaEngine.js"><code>personaEngine</code></a></td>
+<td>Analyzing your posting style and generating a persona profile</td>
+<td><code>x.com/YOUR_USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/pinTweetManager.js"><code>pinTweetManager</code></a></td>
+<td>Pinning your best-performing tweet</td>
+<td><code>x.com/YOUR_USERNAME (your profile)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/pollCreator.js"><code>pollCreator</code></a></td>
+<td>Browser console script to create polls on X/Twitter</td>
+<td><code>x.com/compose/tweet</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/postComposer.js"><code>postComposer</code></a></td>
+<td>Browser console script to compose and post tweets, threads, and polls</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/postThread.js"><code>postThread</code></a></td>
+<td>Posting a thread of connected tweets on X/Twitter</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/premiumFeatures.js"><code>premiumFeatures</code></a></td>
+<td>Browser console script to check X/Twitter Premium status and features</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/premiumManager.js"><code>premiumManager</code></a></td>
+<td>Detecting Premium tier and features on X/Twitter</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/profileManager.js"><code>profileManager</code></a></td>
+<td>Scraping profile data from any X/Twitter profile page</td>
+<td><code>x.com/USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/publishArticle.js"><code>publishArticle</code></a></td>
+<td>Publishing articles on X/Twitter (Premium+)</td>
+<td><code>x.com/compose/article</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/qrCodeSharing.js"><code>qrCodeSharing</code></a></td>
+<td>Generating a QR code for any X/Twitter profile</td>
+<td><code>x.com/USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/quoteTweetAutomation.js"><code>quoteTweetAutomation</code></a></td>
+<td>Auto quote-tweeting matching tweets with templates</td>
+<td><code>x.com/home or any timeline/search</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/removeFollowers.js"><code>removeFollowers</code></a></td>
+<td>Removing followers via soft-block on X/Twitter</td>
+<td><code>x.com/USERNAME/followers</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/reportSpam.js"><code>reportSpam</code></a></td>
+<td>Reporting spam accounts on X/Twitter</td>
+<td><code>x.com (any page)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/reputationAudit.js"><code>reputationAudit</code></a></td>
+<td>AI-score your own timeline for professional, hostile, legal, and spam risk, get a shareable score card, and clean up what it flags</td>
+<td><code>x.com/USERNAME (your own profile, or /with_replies)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/schedulePosts.js"><code>schedulePosts</code></a></td>
+<td>Scheduling posts using X/Twitter&#39;s native scheduler</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/scrapeAnalytics.js"><code>scrapeAnalytics</code></a></td>
+<td>Browser console script to scrape X/Twitter analytics data</td>
+<td><code>x.com/i/account_analytics or any post</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/scrapeExplore.js"><code>scrapeExplore</code></a></td>
+<td>Browser console script to scrape Explore page trends and content</td>
+<td><code>x.com/explore</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/scrapeSpaces.js"><code>scrapeSpaces</code></a></td>
+<td>Browser console script to scrape X/Twitter Spaces data</td>
+<td><code>x.com/i/spaces or a Space page</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/searchSweep.js"><code>searchSweep</code></a></td>
+<td>Delete, like, repost, or reply to every post an X search returns, e.g. from:you @someone</td>
+<td><code>x.com/search?q=...</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/sendDirectMessage.js"><code>sendDirectMessage</code></a></td>
+<td>Sending personalized DMs to multiple users on X/Twitter</td>
+<td><code>x.com/messages</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/sentimentAnalyzer.js"><code>sentimentAnalyzer</code></a></td>
+<td>Analyzing tweet sentiment using a basic lexicon</td>
+<td><code>x.com (any timeline or search)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/settingsManager.js"><code>settingsManager</code></a></td>
+<td>Exporting settings and toggling protection on X/Twitter</td>
+<td><code>x.com/settings</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/shadowbanChecker.js"><code>shadowbanChecker</code></a></td>
+<td>Checking if your X/Twitter account is shadowbanned</td>
+<td><code>x.com (any page, logged in)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/spacesManager.js"><code>spacesManager</code></a></td>
+<td>Scraping live and scheduled Spaces on X/Twitter</td>
+<td><code>x.com/i/spaces or x.com/explore</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/threadComposer.js"><code>threadComposer</code></a></td>
+<td>Interactive thread composing with draft persistence</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/trendingTopicMonitor.js"><code>trendingTopicMonitor</code></a></td>
+<td>Tracking trending topics and detecting rising trends</td>
+<td><code>x.com/explore/tabs/trending</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/tweetABTester.js"><code>tweetABTester</code></a></td>
+<td>A/B testing tweet variants and comparing engagement</td>
+<td><code>x.com</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/tweetPerformance.js"><code>tweetPerformance</code></a></td>
+<td>Ranking tweets by engagement and categorizing by type</td>
+<td><code>x.com/USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/tweetPriceCorrelation.js"><code>tweetPriceCorrelation</code></a></td>
+<td>Browser console script — correlate a founder&#39;s tweet frequency with token price movements</td>
+<td><code>x.com/USERNAME (any crypto founder&#39;s profile)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/tweetScheduleOptimizer.js"><code>tweetScheduleOptimizer</code></a></td>
+<td>Generating an optimal weekly posting schedule</td>
+<td><code>x.com/USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/unfollowback.js"><code>unfollowback</code></a></td>
+<td>Unfollowing non-followers on X/Twitter</td>
+<td><code>x.com/USERNAME/following</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/unfollowEveryone.js"><code>unfollowEveryone</code></a></td>
+<td>Unfollowing everyone on X/Twitter</td>
+<td><code>x.com/USERNAME/following</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/unfollowWDFBLog.js"><code>unfollowWDFBLog</code></a></td>
+<td>Unfollowing non-followers with detailed logging</td>
+<td><code>x.com/USERNAME/following</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/unlikeAllPosts.js"><code>unlikeAllPosts</code></a></td>
+<td>Unliking all your liked posts on X/Twitter</td>
+<td><code>x.com/YOUR_USERNAME/likes</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/updateProfile.js"><code>updateProfile</code></a></td>
+<td>Updating your X/Twitter profile fields</td>
+<td><code>x.com/YOUR_USERNAME</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/viralTweetDetector.js"><code>viralTweetDetector</code></a></td>
+<td>Detecting tweets with unusually high engagement (viral)</td>
+<td><code>x.com (any timeline or search)</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/blob/main/scripts/welcomeNewFollowers.js"><code>welcomeNewFollowers</code></a></td>
+<td>Welcoming new followers with DMs on X/Twitter</td>
+<td><code>x.com/USERNAME/followers</code></td>
+</tr>
+</tbody></table>
+<!-- AUTOGEN:SCRIPTS end --><hr>
+<h2 id="writing-your-own">Writing your own</h2>
+<p>Browser scripts in this repo follow one shape, and matching it keeps the
+catalog above accurate (it is generated from these headers):</p>
+<pre><code class="language-js">// scripts/myScript.js
+// One line describing what it does
+// Paste in DevTools console on x.com/home
+// by yourhandle
+
+(() =&gt; {
+  const CONFIG = {
+    dryRun: true,
+    delay: 2000,
+  };
+
+  const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+
+  // ... your logic
+})();
+</code></pre>
+<p>Rules that keep a script safe to publish:</p>
+<ul>
+<li>Wrap everything in an IIFE so it cannot collide with page globals.</li>
+<li>Put every tunable value in a <code>CONFIG</code> object at the top, not inline.</li>
+<li>Default <code>dryRun</code> to <code>true</code> for anything that writes.</li>
+<li>Never hardcode a delay below 1000ms.</li>
+<li>Log progress. A silent script is indistinguishable from a hung one.</li>
+</ul>
+<p>Then regenerate the catalog:</p>
+<pre><code class="language-bash">npm run docs:scripts
+</code></pre>
+<p>See <a href="/docs/project/maintainers">MAINTAINERS.md</a>.</p>
+<hr>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/docs/guides/getting-started">Getting Started</a> — install the CLI and library</li>
+<li><a href="/docs/guides/cli-reference">CLI Reference</a> — the same operations from a terminal</li>
+<li><a href="/docs/guides/troubleshooting">Troubleshooting</a> — when a script finds nothing</li>
+<li><a href="https://github.com/authrain-cloud-abdullahformuli/XActions/tree/main/examples">Examples</a> — runnable Node.js programs</li>
+</ul>
+
+    </article>
+
+    <div class="page-meta">
+      <span>49 min read</span>
+      <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/edit/main/docs/browser-scripts.md" target="_blank" rel="noopener">Edit this page</a>
+      <a href="https://github.com/authrain-cloud-abdullahformuli/XActions/issues/new?title=Docs%3A%20Browser%20Scripts" target="_blank" rel="noopener">Report a problem</a>
+    </div>
+
+    <nav class="page-nav" aria-label="Previous and next">
+      <a class="page-nav__link" href="/docs/guides/browser-extension"><span class="page-nav__dir">← Previous</span><span class="page-nav__title">Browser Extension</span></a>
+      <a class="page-nav__link page-nav__link--next" href="/docs/guides/bulk-operations"><span class="page-nav__dir">Next →</span><span class="page-nav__title">Bulk Operations</span></a>
+    </nav>
+
+    <div class="callout">
+      <h3>⚡ Free and open source</h3>
+      <p>No API keys, no monthly fees, no signup. Star the repo if it saved you a subscription.</p>
+      <a class="btn" href="https://github.com/authrain-cloud-abdullahformuli/XActions" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
+  </main>
+
+  <aside class="toc" data-toc aria-label="On this page">
+    <div class="toc__heading">On this page</div>
+  </aside>
+</div>
+
+<dialog class="search-dialog" data-search-dialog aria-label="Search documentation">
+  <input class="search-dialog__input" data-search-input type="search" placeholder="Search the documentation…" aria-label="Search query" autocomplete="off" spellcheck="false">
+  <div class="search-dialog__results" data-search-results role="listbox" aria-label="Search results"></div>
+  <div class="search-dialog__footer">
+    <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+    <span><kbd>↵</kbd> open</span>
+    <span><kbd>esc</kbd> close</span>
+  </div>
+</dialog>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <h4>XActions</h4>
+      <p>Free, open-source X/Twitter automation.</p>
+      <p>Maintained by Abdullah Formuli</p>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <a href="/docs/learn/your-first-scrape">Your first scrape</a>
+      <a href="/docs/learn/mcp-with-claude">MCP with Claude</a>
+      <a href="/examples">Examples</a>
+      <a href="/docs/guides/troubleshooting">Troubleshooting</a>
+    </div>
+    <div>
+      <h4>Reference</h4>
+      <a href="/docs/guides/cli-reference">CLI</a>
+      <a href="/docs/guides/api-reference">API</a>
+      <a href="/docs/guides/mcp-setup">MCP server</a>
+      <a href="/docs/guides/browser-scripts">Browser scripts</a>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <a href="https://github.com/authrain-cloud-abdullahformuli/XActions" target="_blank" rel="noopener">GitHub</a>
+      <a href="/docs/project/maintainers">Maintainers</a>
+      <a href="/docs/project/changelog">Changelog</a>
+      <a href="/docs/project/security">Security</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p>© 2024–2026 XActions. Apache-2.0 licensed. No API fees.</p>
+  </div>
+</footer>
+
+<script src="/docs/assets/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+# =============================================================================
+# Basic Load Test — Socket.IO concurrent users sending messages
+# Simulates 50 concurrent users joining rooms and sending messages.
+# =============================================================================
+#
+# Usage:
+#   npx artillery run tests/load/basic.yml
+#   npx artillery run tests/load/basic.yml --output tests/load/reports/basic.json
+#
+# Requires: server running on http://localhost:3000 with ADMIN_API_KEY set
+
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 5
+      name: "Warm up"
+    - duration: 60
+      arrivalRate: 20
+      name: "Ramp up"
+    - duration: 60
+      arrivalRate: 50
+      name: "Sustained load"
+  socketio:
+    transports: ["websocket"]
+    path: "/socket.io"
+    query:
+      apiKey: "{{ $processEnvironment.ADMIN_API_KEY }}"
+  defaults:
+    headers:
+      X-API-Key: "{{ $processEnvironment.ADMIN_API_KEY }}"
+  # Every scenario here is Socket.IO, so latency is gated on socketio.response_time.
+  # (The shorthand p95/p99 keys only measure http.response_time.)
+  ensure:
+    maxErrorRate: 1
+    thresholds:
+      - socketio.response_time.p95: 1000
+      - socketio.response_time.p99: 2000
+  plugins:
+    ensure: {}
+
+scenarios:
+  # Scenario 1: Join room, send messages, leave
+  - name: "Socket.IO message flow"
+    engine: socketio
+    flow:
+      - emit:
+          channel: "xspace:status"
+          data: {}
+      - think: 1
+      - emit:
+          channel: "xspace:start"
+          data:
+            spaceUrl: "https://x.com/i/spaces/load-test-{{ $randomNumber(1, 10) }}"
+      - think: 3
+      - emit:
+          channel: "xspace:status"
+          data: {}
+      - think: 2
+      - emit:
+          channel: "xspace:stop"
+          data: {}
+      - think: 1
+
+  # Scenario 2: Rapid status polling (simulates dashboard)
+  - name: "Dashboard polling"
+    engine: socketio
+    flow:
+      - loop:
+          - emit:
+              channel: "xspace:status"
+              data: {}
+          - think: 2
+        count: 5

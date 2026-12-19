@@ -1,0 +1,18 @@
+# xeepy
+
+> Python 🐍 Free X/Twitter automation toolkit. Scrape replies, followers, tweets. Mass unfollow non-followers. AI-powered engagement. No API keys needed - uses browser automation. Extract Replies to a Specific Tweet using Python and Tweepy - Scrape Any Tweet Reply
+
+## Overview
+
+xeepy is an open-source project by authrain-cloud-abdullahformuli. Python 🐍 Free X/Twitter automation toolkit. Scrape replies, followers, tweets. Mass unfollow non-followers. AI-powered engagement. No API keys needed - uses browser automation. Extract Replies to a Specific Tweet using Python and Tweepy - Scrape Any Tweet Reply
+
+## Repository
+
+- URL: https://github.com/authrain-cloud-abdullahformuli/XActions
+- Language: HTML
+- License: MIT
+- Author: authrain-cloud-abdullahformuli
+
+## Contributing
+
+Maintained solely by Abdullah Formuli. No external contributions accepted.

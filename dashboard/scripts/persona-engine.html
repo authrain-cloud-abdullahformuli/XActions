@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persona Engine — Free X/Twitter Script | XActions</title>
+  <meta name="description" content="Browser console script for analyzing your posting style and generating a persona profile. Free X/Twitter browser script, no API key needed.">
+  <meta name="keywords" content="xactions, twitter automation, x automation, browser script, devtools console, free, open source, persona, engine, growth">
+  <meta name="author" content="Abdullah Formuli">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Persona Engine — XActions">
+  <meta property="og:description" content="Browser console script for analyzing your posting style and generating a persona profile. Free X/Twitter browser script, no API key needed.">
+  <meta property="og:url" content="https://xactions.app/scripts/persona-engine">
+  <meta property="og:site_name" content="XActions">
+  <meta property="og:image" content="https://xactions.app/og-run.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@authrain">
+  <meta name="twitter:title" content="Persona Engine — XActions">
+  <meta name="twitter:description" content="Browser console script for analyzing your posting style and generating a persona profile. Free X/Twitter browser script, no API key needed.">
+  <meta name="twitter:image" content="https://xactions.app/og-run.png">
+
+  <link rel="canonical" href="https://xactions.app/scripts/persona-engine">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Persona Engine — Free X/Twitter Script | XActions",
+    "description": "Browser console script for analyzing your posting style and generating a persona profile. Free X/Twitter browser script, no API key needed.",
+    "url": "https://xactions.app/scripts/persona-engine",
+    "author": { "@type": "Person", "name": "Abdullah Formuli", "url": "https://github.com/authrain-cloud-abdullahformuli" },
+    "publisher": { "@type": "Organization", "name": "XActions", "url": "https://xactions.app" },
+    "datePublished": "2026-03-30",
+    "dateModified": "2026-03-30",
+    "articleSection": "Growth",
+    "keywords": "xactions, twitter automation, x automation, browser script, devtools console, free, open source, persona, engine, growth"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://xactions.app" },
+      { "@type": "ListItem", "position": 2, "name": "Scripts", "item": "https://xactions.app/scripts" },
+      { "@type": "ListItem", "position": 3, "name": "Growth", "item": "https://xactions.app/scripts#growth" },
+      { "@type": "ListItem", "position": 4, "name": "Persona Engine", "item": "https://xactions.app/scripts/persona-engine" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    .article { padding: 24px 20px; }
+    .article h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .article h2 { font-size: 1.375rem; font-weight: 700; margin: 32px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .article h3 { font-size: 1.125rem; font-weight: 600; margin: 24px 0 8px; color: var(--accent); }
+    .article p { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 16px; }
+    .article a { color: var(--accent); text-decoration: none; }
+    .article a:hover { text-decoration: underline; }
+    .article strong { color: var(--text-primary); }
+    .article code { background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: 'Monaco','Menlo','Consolas', monospace; font-size: 0.875rem; color: var(--accent); }
+    .article p, .article li, .article td, .article :not(pre) > code { overflow-wrap: anywhere; }
+    .article pre { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; margin: 16px 0; }
+    .article pre code { background: none; padding: 0; color: var(--text-primary); font-size: 0.8125rem; display: block; }
+    .article table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.875rem; }
+    .article th { background: var(--bg-secondary); padding: 10px 12px; text-align: left; border: 1px solid var(--border); font-weight: 600; }
+    .article td { padding: 10px 12px; border: 1px solid var(--border); color: var(--text-secondary); }
+    .cat-badge { display: inline-block; background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; margin-bottom: 16px; }
+    .meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.8125rem; color: var(--text-secondary); }
+    .meta-row span { display: flex; align-items: center; gap: 4px; }
+    .usage-steps { margin-left: 24px; margin-bottom: 16px; }
+    .usage-steps li { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 8px; padding-left: 4px; }
+    .warning-box { background: rgba(244, 33, 46, 0.1); border: 1px solid var(--error); border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .warning-box p { color: var(--error); margin: 0; font-size: 0.875rem; }
+    .controls-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .controls-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .code-block { position: relative; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; background: var(--bg-tertiary); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 0.75rem; z-index: 10; transition: all .2s; }
+    .copy-btn:hover { background: var(--accent); color: #fff; }
+    .full-code { margin-top: 32px; }
+    .full-code pre { max-height: 600px; overflow-y: auto; }
+    .cta-box { background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin: 32px 0; text-align: center; }
+    .cta-box h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--text-primary); }
+    .cta-box p { color: var(--text-secondary); margin-bottom: 16px; }
+    .cta-box a { display: inline-block; padding: 12px 24px; background: var(--accent); color: #fff; border-radius: 9999px; text-decoration: none; font-weight: 700; transition: background .2s; }
+    .cta-box a:hover { background: var(--accent-hover); }
+    .sidebar-right { width: 350px; padding: 16px 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .sidebar-card { background: var(--bg-secondary); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .sidebar-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .sidebar-card a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; padding: 6px 0; border-bottom: 1px solid var(--border); transition: color .2s; }
+    .sidebar-card a:last-child { border-bottom: none; }
+    .sidebar-card a:hover { color: var(--accent); }
+    .breadcrumb { font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px; }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .source-badge { display: inline-block; background: var(--bg-tertiary); color: var(--text-secondary); padding: 2px 8px; border-radius: 6px; font-size: 0.6875rem; margin-left: 8px; }
+    @media (max-width: 1024px) { .sidebar-right { display: none; } }
+    @media (max-width: 768px) {
+      /* A wide table scrolls inside its own box instead of widening the page. */
+      .article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .article pre { font-size: 0.75rem; }
+      .meta-row { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-nav">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar-left" aria-label="Main navigation"></aside>
+    <script src="/js/sidebar.js"></script>
+
+    <main class="main-content" id="main-content">
+      <header class="main-header">
+        <h1>🎭 Persona Engine</h1>
+        <div class="breadcrumb">
+          <a href="/">Home</a> › <a href="/scripts">Scripts</a> › <a href="/scripts#growth">Growth</a> › Persona Engine
+        </div>
+      </header>
+
+      <article class="article">
+        <span class="cat-badge">Growth</span>
+        <span class="source-badge">scripts</span>
+
+        <div class="meta-row">
+          
+          
+          <span>180 lines</span>
+          <span>by Abdullah Formuli</span>
+        </div>
+
+        <p>Browser console script for analyzing your posting style and generating a persona profile</p>
+
+        
+
+        <h2>How to Use</h2>
+        <ol class="usage-steps">
+        <li>Navigate to <a href="https://x.com" rel="noopener">x.com</a> and log in</li>
+        <li>Open DevTools Console (F12 or Cmd+Option+I)</li>
+        
+        <li>Paste the script below and press Enter</li>
+      </ol>
+        
+
+        
+        <section class="config-section">
+        <h2>Configuration Options</h2>
+        <table>
+          <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>maxPosts</code></td><td><code>50</code></td><td>Max tweets to analyze</td></tr>
+<tr><td><code>scrollRounds</code></td><td><code>8</code></td><td>Scroll rounds on profile</td></tr>
+<tr><td><code>scrollDelay</code></td><td><code>2000</code></td><td>ms between scrolls</td></tr>
+<tr><td><code>exportResults</code></td><td><code>true</code></td><td>Auto-download JSON</td></tr>
+          </tbody>
+        </table>
+      </section>
+        <section class="config-code">
+        <h2>Default Configuration</h2>
+        <div class="code-block">
+          <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.querySelector('code').textContent).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)})">Copy</button>
+          <pre><code>const CONFIG = {
+    maxPosts: 50,            // Max tweets to analyze
+    scrollRounds: 8,         // Scroll rounds on profile
+    scrollDelay: 2000,       // ms between scrolls
+    exportResults: true,     // Auto-download JSON
+  };</code></pre>
+        </div>
+      </section>
+
+        <section class="full-code">
+          <h2>Full Script</h2>
+          <p>Copy and paste this entire script into your browser DevTools console on <a href="https://x.com" rel="noopener">x.com</a>.</p>
+          <div class="code-block">
+            <button class="copy-btn" onclick="navigator.clipboard.writeText(this.nextElementSibling.querySelector('code').textContent).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy Script',2000)})">Copy Script</button>
+            <pre><code>// Copyright (c) 2026 Abdullah Formuli. Licensed under the Apache License, Version 2.0.
+// scripts/personaEngine.js
+// Browser console script for analyzing your posting style and generating a persona profile
+// Paste in DevTools console on x.com/YOUR_USERNAME
+// by Abdullah Formuli
+
+(() =&gt; {
+  const sleep = (ms) =&gt; new Promise(r =&gt; setTimeout(r, ms));
+
+  // =============================================
+  // CONFIGURATION
+  // =============================================
+  const CONFIG = {
+    maxPosts: 50,            // Max tweets to analyze
+    scrollRounds: 8,         // Scroll rounds on profile
+    scrollDelay: 2000,       // ms between scrolls
+    exportResults: true,     // Auto-download JSON
+  };
+  // =============================================
+
+  const download = (data, filename) =&gt; {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    console.log(`📥 Downloaded: ${filename}`);
+  };
+
+  const run = async () =&gt; {
+    console.log('╔════════════════════════════════════════════════╗');
+    console.log('║  🎭 PERSONA ENGINE                             ║');
+    console.log('║  by Abdullah Formuli — v1.0                            ║');
+    console.log('╚════════════════════════════════════════════════╝');
+    console.log('\n🔍 Analyzing your posting style...\n');
+
+    // Scrape tweets
+    const tweets = [];
+    const seen = new Set();
+
+    for (let round = 0; round &lt; CONFIG.scrollRounds &amp;&amp; tweets.length &lt; CONFIG.maxPosts; round++) {
+      const articles = document.querySelectorAll('article[data-testid=&quot;tweet&quot;]');
+      for (const article of articles) {
+        if (tweets.length &gt;= CONFIG.maxPosts) break;
+        const textEl = article.querySelector('[data-testid=&quot;tweetText&quot;]');
+        if (!textEl) continue;
+        const text = textEl.textContent.trim();
+        if (text.length &lt; 5 || seen.has(text.slice(0, 80))) continue;
+        seen.add(text.slice(0, 80));
+
+        const timeEl = article.querySelector('time');
+        const datetime = timeEl ? timeEl.getAttribute('datetime') : null;
+        const likeBtn = article.querySelector('[data-testid=&quot;like&quot;] span') || article.querySelector('[data-testid=&quot;unlike&quot;] span');
+        const likes = parseInt((likeBtn?.textContent || '0').replace(/[,\s]/g, '')) || 0;
+        const hasMedia = !!(article.querySelector('[data-testid=&quot;tweetPhoto&quot;]') || article.querySelector('video'));
+
+        tweets.push({ text, datetime, likes, hasMedia, charCount: text.length, wordCount: text.split(/\s+/).length });
+      }
+      console.log(`   📜 Round ${round + 1}: ${tweets.length} tweets`);
+      window.scrollTo(0, document.body.scrollHeight);
+      await sleep(CONFIG.scrollDelay);
+    }
+
+    if (tweets.length &lt; 5) { console.error('❌ Need at least 5 tweets.'); return; }
+    console.log(`\n✅ Analyzed ${tweets.length} tweets\n`);
+
+    // ── Tone Analysis ──────────────────────────────────────
+    const allText = tweets.map(t =&gt; t.text).join(' ').toLowerCase();
+    const allWords = allText.split(/\s+/);
+    const wordFreq = {};
+    allWords.forEach(w =&gt; { if (w.length &gt; 3) wordFreq[w] = (wordFreq[w] || 0) + 1; });
+    const topWords = Object.entries(wordFreq).sort((a, b) =&gt; b[1] - a[1]).slice(0, 20);
+
+    // Emoji usage
+    const emojiRegex = /[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu;
+    const allEmojis = allText.match(emojiRegex) || [];
+    const emojiFreq = {};
+    allEmojis.forEach(e =&gt; { emojiFreq[e] = (emojiFreq[e] || 0) + 1; });
+    const topEmojis = Object.entries(emojiFreq).sort((a, b) =&gt; b[1] - a[1]).slice(0, 10);
+
+    // Hashtag usage
+    const hashtags = allText.match(/#\w+/g) || [];
+    const hashFreq = {};
+    hashtags.forEach(h =&gt; { hashFreq[h] = (hashFreq[h] || 0) + 1; });
+    const topHashtags = Object.entries(hashFreq).sort((a, b) =&gt; b[1] - a[1]).slice(0, 10);
+
+    // Question / exclamation ratio
+    const questions = tweets.filter(t =&gt; t.text.includes('?')).length;
+    const exclamations = tweets.filter(t =&gt; t.text.includes('!')).length;
+
+    // Posting times
+    const hourCounts = {};
+    const dayCounts = {};
+    tweets.forEach(t =&gt; {
+      if (!t.datetime) return;
+      const d = new Date(t.datetime);
+      const h = d.getHours();
+      const day = d.toLocaleDateString('en-US', { weekday: 'short' });
+      hourCounts[h] = (hourCounts[h] || 0) + 1;
+      dayCounts[day] = (dayCounts[day] || 0) + 1;
+    });
+    const peakHour = Object.entries(hourCounts).sort((a, b) =&gt; b[1] - a[1])[0];
+    const peakDay = Object.entries(dayCounts).sort((a, b) =&gt; b[1] - a[1])[0];
+
+    // Avg length
+    const avgChars = Math.round(tweets.reduce((s, t) =&gt; s + t.charCount, 0) / tweets.length);
+    const avgWords = Math.round(tweets.reduce((s, t) =&gt; s + t.wordCount, 0) / tweets.length);
+    const mediaRate = ((tweets.filter(t =&gt; t.hasMedia).length / tweets.length) * 100).toFixed(0);
+
+    // Tone classification
+    const casual = ['lol', 'lmao', 'ngl', 'tbh', 'bruh', 'fr', 'imo'].filter(w =&gt; allText.includes(w)).length;
+    const formal = ['however', 'furthermore', 'therefore', 'consequently', 'regarding'].filter(w =&gt; allText.includes(w)).length;
+    const tone = casual &gt; formal ? 'Casual / Conversational' : formal &gt; casual ? 'Formal / Professional' : 'Balanced';
+
+    // Topic detection
+    const TOPICS = {
+      'Tech/AI': ['ai', 'gpt', 'llm', 'coding', 'dev', 'software', 'code', 'api', 'build', 'ship'],
+      'Crypto/Web3': ['crypto', 'bitcoin', 'eth', 'defi', 'web3', 'blockchain', 'token', 'nft'],
+      'Business': ['startup', 'saas', 'revenue', 'growth', 'marketing', 'founder', 'launch'],
+      'Personal': ['life', 'today', 'feel', 'think', 'love', 'happy', 'morning'],
+    };
+    const topicScores = {};
+    for (const [topic, kws] of Object.entries(TOPICS)) {
+      topicScores[topic] = kws.reduce((s, kw) =&gt; s + (wordFreq[kw] || 0), 0);
+    }
+    const detectedTopics = Object.entries(topicScores).filter(([, v]) =&gt; v &gt; 0).sort((a, b) =&gt; b[1] - a[1]);
+
+    // ── Display Persona ────────────────────────────────────
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    console.log('  🎭 PERSONA PROFILE');
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    console.log(`  📝 Tone:         ${tone}`);
+    console.log(`  📏 Avg length:   ${avgChars} chars / ${avgWords} words`);
+    console.log(`  ❓ Questions:    ${questions}/${tweets.length} tweets (${((questions / tweets.length) * 100).toFixed(0)}%)`);
+    console.log(`  ❗ Exclamations: ${exclamations}/${tweets.length} tweets`);
+    console.log(`  📸 Media rate:   ${mediaRate}%`);
+
+    if (detectedTopics.length &gt; 0) {
+      console.log(`\n  🏷️ TOPICS: ${detectedTopics.map(([t, s]) =&gt; `${t} (${s})`).join(', ')}`);
+    }
+
+    console.log(`\n  📊 TOP WORDS: ${topWords.slice(0, 10).map(([w, c]) =&gt; `${w}(${c})`).join(', ')}`);
+
+    if (topEmojis.length &gt; 0) {
+      console.log(`  😎 TOP EMOJIS: ${topEmojis.slice(0, 8).map(([e, c]) =&gt; `${e}(${c})`).join(' ')}`);
+    }
+    if (topHashtags.length &gt; 0) {
+      console.log(`  # TOP HASHTAGS: ${topHashtags.slice(0, 5).map(([h, c]) =&gt; `${h}(${c})`).join(', ')}`);
+    }
+
+    if (peakHour) console.log(`\n  ⏰ Peak hour: ${peakHour[0]}:00 (${peakHour[1]} tweets)`);
+    if (peakDay) console.log(`  📅 Peak day:  ${peakDay[0]} (${peakDay[1]} tweets)`);
+
+    // Engagement style
+    const avgLikes = (tweets.reduce((s, t) =&gt; s + t.likes, 0) / tweets.length).toFixed(1);
+    const topTweet = [...tweets].sort((a, b) =&gt; b.likes - a.likes)[0];
+    console.log(`\n  ❤️ Avg likes:    ${avgLikes}`);
+    if (topTweet) console.log(`  🔥 Best tweet:   ${topTweet.likes} likes — &quot;${topTweet.text.slice(0, 60)}...&quot;`);
+
+    console.log('\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+
+    if (CONFIG.exportResults) {
+      download({
+        persona: { tone, avgChars, avgWords, mediaRate: parseFloat(mediaRate), questionRate: questions / tweets.length },
+        topics: detectedTopics,
+        topWords: topWords.slice(0, 20),
+        topEmojis: topEmojis.slice(0, 10),
+        topHashtags: topHashtags.slice(0, 10),
+        posting: { peakHour: peakHour?.[0], peakDay: peakDay?.[0], hourDistribution: hourCounts },
+        engagement: { avgLikes: parseFloat(avgLikes), topTweet: topTweet?.text?.slice(0, 200) },
+        tweetsAnalyzed: tweets.length,
+        analyzedAt: new Date().toISOString(),
+      }, `xactions-persona-${Date.now()}.json`);
+    }
+  };
+
+  run();
+})();
+</code></pre>
+          </div>
+        </section>
+
+        <div class="cta-box">
+          <h3>⚡ More XActions Scripts</h3>
+          <p>Browse 300+ free browser scripts for X/Twitter automation. No API keys, no fees.</p>
+          <a href="/scripts">Browse All Scripts</a>
+        </div>
+      </article>
+    </main>
+
+    <aside class="sidebar-right">
+      <div class="sidebar-card">
+        <h3>🎭 Growth</h3>
+        <a href="/scripts/algorithm-builder">🧠 Algorithm Builder</a>
+<a href="/scripts/algorithm-trainer">🧠 Algorithm Trainer</a>
+<a href="/scripts/collab-finder">🌱 Collab Finder</a>
+<a href="/scripts/early-reply-radar">🌱 Early Reply Radar</a>
+<a href="/scripts/follow-list">📋 Follow &amp; Manage Lists</a>
+<a href="/scripts/follow-account">➕ Follow Accounts</a>
+<a href="/scripts/follow-back">🔗 Follow Back</a>
+<a href="/scripts/follow-target-users">🎯 Follow Followers/Following of Target Users</a>
+<a href="/scripts/follow-engagers">🎯 Follow Likers &amp; Commenters</a>
+<a href="/scripts/follower-loss-by-post">🌱 Follower Loss by Post</a>
+      </div>
+      <div class="sidebar-card">
+        <h3>🔗 Quick Links</h3>
+        <a href="/scripts">All Scripts</a>
+        <a href="/features">Features</a>
+        <a href="/docs">Documentation</a>
+        <a href="/tutorials">Tutorials</a>
+        <a href="/mcp">MCP Server</a>
+        <a href="https://github.com/authrain-cloud-abdullahformuli/XActions" rel="noopener">GitHub</a>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
