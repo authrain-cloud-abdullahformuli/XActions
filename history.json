@@ -1,0 +1,16 @@
+[
+  {
+    "generatedAt": "2026-12-20T10:07:28.411Z",
+    "date": "2026-12-20",
+    "pass": 7,
+    "fail": 3,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": []
+  }
+]

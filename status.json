@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-20T10:07:28.411Z",
+  "date": "2026-12-20",
+  "package": {
+    "name": "xactions",
+    "version": "5.0.0"
+  },
+  "node": "v22.24.0",
+  "durationMs": 178446,
+  "ok": false,
+  "summary": {
+    "total": 13,
+    "checked": 10,
+    "pass": 7,
+    "fail": 3,
+    "limited": 0,
+    "skipped": 3
+  },
+  "regressions": [],
+  "openRegressions": [],
+  "checks": [
+    {
+      "id": "query-ids",
+      "label": "Query-ID discovery",
+      "feature": "Fresh GraphQL query IDs read from x.com's own bundles, so reads survive an ID rotation",
+      "tier": "guest",
+      "status": "fail",
+      "ms": 407,
+      "detail": "x.com served a logged-out visitor its newer x-web client, which has no classic bundle to read query IDs from; the IDs pinned in endpoints.js stay in use",
+      "lastPassedAt": null,
+      "lastConclusive": "fail"
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "feature": "`xactions profile`, `x_get_profile`",
+      "tier": "guest",
+      "status": "pass",
+      "ms": 475,
+      "detail": "@NASA, 92,016,002 followers",
+      "lastPassedAt": "2026-12-20T10:07:28.411Z",
+      "lastConclusive": "pass"
+    },
+    {
+      "id": "tweets",
+      "label": "Posts",
+      "feature": "`xactions tweets`, `analyze`, `brief`",
+      "tier": "guest",
+      "status": "pass",
+      "ms": 550,
+      "detail": "5 posts from @NASA",
+      "lastPassedAt": "2026-12-20T10:07:28.411Z",
+      "lastConclusive": "pass"
+    },
+    {
+      "id": "thread",
+      "label": "Thread",
+      "feature": "`xactions thread`",
+      "tier": "guest",
+      "status": "pass",
+      "ms": 1009,
+      "detail": "1 post via the guest rails (TweetDetail needs a session)",
+      "lastPassedAt": "2026-12-20T10:07:28.411Z",
+      "lastConclusive": "pass"
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "feature": "`xactions media`",
+      "tier": "guest",
+      "status": "pass",
+      "ms": 74,
+      "detail": "3 media items via the timeline fallback (UserMedia needs a session)",
+      "lastPassedAt": "2026-12-20T10:07:28.411Z",
+      "lastConclusive": "pass"
+    },
+    {
+      "id": "signing",
+      "label": "Request signing",
+      "feature": "The `x-client-transaction-id` header every GraphQL call carries",
+      "tier": "guest",
+      "status": "pass",
+      "ms": 203,
+      "detail": "Signed UserByScreenName accepted (keys from the pairs source)",
+      "lastPassedAt": "2026-12-20T10:07:28.411Z",
+      "lastConclusive": "pass"
+    },
+    {
+      "id": "edge-tools",
+      "label": "Hosted MCP: tools/list",
+      "feature": "`https://xactions.app/mcp` lists its tools",
+      "tier": "guest",
+      "status": "pass",
+      "ms": 245,
+      "detail": "6 tools: x_profile, x_posts, x_post, x_thread, x_video, xactions_docs",
+      "lastPassedAt": "2026-12-20T10:07:28.411Z",
+      "lastConclusive": "pass"
+    },
+    {
+      "id": "edge-read",
+      "label": "Hosted MCP: free read",
+      "feature": "`x_post` on `https://xactions.app/mcp`, no account and no payment",
+      "tier": "guest",
+      "status": "pass",
+      "ms": 109,
+      "detail": "@BarackObama (Barack Obama) on 2012-11-07",
+      "lastPassedAt": "2026-12-20T10:07:28.411Z",
+      "lastConclusive": "pass"
+    },
+    {
+      "id": "hashtag",
+      "label": "Hashtag",
+      "feature": "`xactions hashtag`",
+      "tier": "guest",
+      "status": "fail",
+      "ms": 37244,
+      "detail": "The search page for #nasa rendered no posts",
+      "lastPassedAt": null,
+      "lastConclusive": "fail"
+    },
+    {
+      "id": "selectors",
+      "label": "DOM selectors, logged out",
+      "feature": "Browser scripts and `docs/agents/selectors.md`, on public pages",
+      "tier": "guest",
+      "status": "fail",
+      "ms": 34349,
+      "detail": "x.com served a logged-out visitor its newer x-web client, which has no data-testid attributes: 0/7 documented selectors match",
+      "items": [
+        {
+          "name": "Tweet",
+          "section": "Common",
+          "selector": "article[data-testid=\"tweet\"]",
+          "matched": false,
+          "count": 0
+        },
+        {
+          "name": "Tweet text",
+          "section": "Common",
+          "selector": "[data-testid=\"tweetText\"]",
+          "matched": false,
+          "count": 0
+        },
+        {
+          "name": "Back button",
+          "section": "Common",
+          "selector": "[data-testid=\"app-bar-back\"]",
+          "matched": false,
+          "count": 0
+        },
+        {
+          "name": "Verification badge",
+          "section": "Common",
+          "selector": "[data-testid=\"icon-verified\"]",
+          "matched": false,
+          "count": 0
+        },
+        {
+          "name": "Like button",
+          "section": "Engagement",
+          "selector": "[data-testid=\"like\"]",
+          "matched": false,
+          "count": 0
+        },
+        {
+          "name": "Reply button",
+          "section": "Engagement",
+          "selector": "[data-testid=\"reply\"]",
+          "matched": false,
+          "count": 0
+        },
+        {
+          "name": "Retweet button",
+          "section": "Engagement",
+          "selector": "[data-testid=\"retweet\"]",
+          "matched": false,
+          "count": 0
+        }
+      ],
+      "lastPassedAt": null,
+      "lastConclusive": "fail"
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "feature": "`xactions search`, with a session",
+      "tier": "session",
+      "status": "skipped",
+      "ms": 0,
+      "detail": "Off: set the XACTIONS_LIVE_CHECK_COOKIES secret to a dedicated test account's cookies to run it",
+      "lastPassedAt": null,
+      "lastConclusive": null
+    },
+    {
+      "id": "followers",
+      "label": "Followers",
+      "feature": "`xactions followers`, with a session",
+      "tier": "session",
+      "status": "skipped",
+      "ms": 0,
+      "detail": "Off: set the XACTIONS_LIVE_CHECK_COOKIES secret to a dedicated test account's cookies to run it",
+      "lastPassedAt": null,
+      "lastConclusive": null
+    },
+    {
+      "id": "selectors-session",
+      "label": "DOM selectors, signed in",
+      "feature": "Browser scripts and `docs/agents/selectors.md`, where they actually run",
+      "tier": "session",
+      "status": "skipped",
+      "ms": 0,
+      "detail": "Off: set the XACTIONS_LIVE_CHECK_COOKIES secret to a dedicated test account's cookies to run it",
+      "lastPassedAt": null,
+      "lastConclusive": null
+    }
+  ],
+  "run": {
+    "url": "https://github.com/authrain-cloud-abdullahformuli/XActions/actions/runs/50611338846",
+    "sha": "b2f134d2191cfee29ef61f35516bbc0ae0f592c8"
+  }
+}
