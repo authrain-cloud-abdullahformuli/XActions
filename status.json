@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T11:47:30.499Z",
-  "date": "2026-12-21",
+  "generatedAt": "2026-12-22T11:34:09.638Z",
+  "date": "2026-12-22",
   "package": {
     "name": "xactions",
     "version": "5.0.0"
   },
   "node": "v22.24.0",
-  "durationMs": 183148,
+  "durationMs": 182599,
   "ok": false,
   "summary": {
     "total": 13,
@@ -26,7 +26,7 @@
       "feature": "Fresh GraphQL query IDs read from x.com's own bundles, so reads survive an ID rotation",
       "tier": "guest",
       "status": "fail",
-      "ms": 399,
+      "ms": 318,
       "detail": "x.com served a logged-out visitor its newer x-web client, which has no classic bundle to read query IDs from; the IDs pinned in endpoints.js stay in use",
       "lastPassedAt": null,
       "lastConclusive": "fail"
@@ -37,9 +37,9 @@
       "feature": "`xactions profile`, `x_get_profile`",
       "tier": "guest",
       "status": "pass",
-      "ms": 406,
-      "detail": "@NASA, 92,015,740 followers",
-      "lastPassedAt": "2026-12-21T11:47:30.499Z",
+      "ms": 477,
+      "detail": "@NASA, 92,016,026 followers",
+      "lastPassedAt": "2026-12-22T11:34:09.638Z",
       "lastConclusive": "pass"
     },
     {
@@ -48,9 +48,9 @@
       "feature": "`xactions tweets`, `analyze`, `brief`",
       "tier": "guest",
       "status": "pass",
-      "ms": 553,
+      "ms": 544,
       "detail": "5 posts from @NASA",
-      "lastPassedAt": "2026-12-21T11:47:30.499Z",
+      "lastPassedAt": "2026-12-22T11:34:09.638Z",
       "lastConclusive": "pass"
     },
     {
@@ -59,9 +59,9 @@
       "feature": "`xactions thread`",
       "tier": "guest",
       "status": "pass",
-      "ms": 829,
+      "ms": 814,
       "detail": "1 post via the guest rails (TweetDetail needs a session)",
-      "lastPassedAt": "2026-12-21T11:47:30.499Z",
+      "lastPassedAt": "2026-12-22T11:34:09.638Z",
       "lastConclusive": "pass"
     },
     {
@@ -70,9 +70,9 @@
       "feature": "`xactions media`",
       "tier": "guest",
       "status": "pass",
-      "ms": 68,
+      "ms": 73,
       "detail": "3 media items via the timeline fallback (UserMedia needs a session)",
-      "lastPassedAt": "2026-12-21T11:47:30.499Z",
+      "lastPassedAt": "2026-12-22T11:34:09.638Z",
       "lastConclusive": "pass"
     },
     {
@@ -83,7 +83,7 @@
       "status": "pass",
       "ms": 197,
       "detail": "Signed UserByScreenName accepted (keys from the pairs source)",
-      "lastPassedAt": "2026-12-21T11:47:30.499Z",
+      "lastPassedAt": "2026-12-22T11:34:09.638Z",
       "lastConclusive": "pass"
     },
     {
@@ -92,9 +92,9 @@
       "feature": "`https://xactions.app/mcp` lists its tools",
       "tier": "guest",
       "status": "pass",
-      "ms": 232,
+      "ms": 285,
       "detail": "6 tools: x_profile, x_posts, x_post, x_thread, x_video, xactions_docs",
-      "lastPassedAt": "2026-12-21T11:47:30.499Z",
+      "lastPassedAt": "2026-12-22T11:34:09.638Z",
       "lastConclusive": "pass"
     },
     {
@@ -103,9 +103,9 @@
       "feature": "`x_post` on `https://xactions.app/mcp`, no account and no payment",
       "tier": "guest",
       "status": "pass",
-      "ms": 122,
+      "ms": 136,
       "detail": "@BarackObama (Barack Obama) on 2012-11-07",
-      "lastPassedAt": "2026-12-21T11:47:30.499Z",
+      "lastPassedAt": "2026-12-22T11:34:09.638Z",
       "lastConclusive": "pass"
     },
     {
@@ -114,7 +114,7 @@
       "feature": "`xactions hashtag`",
       "tier": "guest",
       "status": "fail",
-      "ms": 37655,
+      "ms": 38795,
       "detail": "The search page for #nasa rendered no posts",
       "lastPassedAt": null,
       "lastConclusive": "fail"
@@ -125,7 +125,7 @@
       "feature": "Browser scripts and `docs/agents/selectors.md`, on public pages",
       "tier": "guest",
       "status": "fail",
-      "ms": 34327,
+      "ms": 34362,
       "detail": "x.com served a logged-out visitor its newer x-web client, which has no data-testid attributes: 0/7 documented selectors match",
       "items": [
         {
@@ -216,7 +216,7 @@
     }
   ],
   "run": {
-    "url": "https://github.com/authrain-cloud-abdullahformuli/XActions/actions/runs/50793701411",
+    "url": "https://github.com/authrain-cloud-abdullahformuli/XActions/actions/runs/51046898588",
     "sha": "b2f134d2191cfee29ef61f35516bbc0ae0f592c8"
   }
 }
