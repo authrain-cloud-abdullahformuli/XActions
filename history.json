@@ -54,5 +54,19 @@
       "selectors"
     ],
     "regressions": []
+  },
+  {
+    "generatedAt": "2026-12-24T11:27:49.560Z",
+    "date": "2026-12-24",
+    "pass": 7,
+    "fail": 3,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": []
   }
 ]
