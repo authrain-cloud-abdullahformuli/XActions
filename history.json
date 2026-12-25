@@ -68,5 +68,19 @@
       "selectors"
     ],
     "regressions": []
+  },
+  {
+    "generatedAt": "2026-12-25T11:30:39.496Z",
+    "date": "2026-12-25",
+    "pass": 7,
+    "fail": 3,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": []
   }
 ]
