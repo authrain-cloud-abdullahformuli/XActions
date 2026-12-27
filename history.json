@@ -96,5 +96,30 @@
       "selectors"
     ],
     "regressions": []
+  },
+  {
+    "generatedAt": "2026-12-27T11:09:32.019Z",
+    "date": "2026-12-27",
+    "pass": 2,
+    "fail": 8,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "profile",
+      "tweets",
+      "thread",
+      "media",
+      "signing",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": [
+      "profile",
+      "tweets",
+      "thread",
+      "media",
+      "signing"
+    ]
   }
 ]
