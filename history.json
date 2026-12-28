@@ -121,5 +121,19 @@
       "media",
       "signing"
     ]
+  },
+  {
+    "generatedAt": "2026-12-28T13:03:54.083Z",
+    "date": "2026-12-28",
+    "pass": 7,
+    "fail": 3,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": []
   }
 ]
