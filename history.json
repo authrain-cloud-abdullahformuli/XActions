@@ -149,5 +149,24 @@
       "selectors"
     ],
     "regressions": []
+  },
+  {
+    "generatedAt": "2026-12-30T11:52:19.214Z",
+    "date": "2026-12-30",
+    "pass": 5,
+    "fail": 5,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "edge-tools",
+      "edge-read",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": [
+      "edge-tools",
+      "edge-read"
+    ]
   }
 ]

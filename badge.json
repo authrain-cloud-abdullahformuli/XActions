@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "label": "verified against x.com",
-  "message": "2026-12-29, 7/10 pass",
-  "color": "yellow",
+  "message": "2026-12-30, 5/10 pass",
+  "color": "red",
   "cacheSeconds": 3600
 }
