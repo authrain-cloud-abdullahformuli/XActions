@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T11:52:19.214Z",
-  "date": "2026-12-30",
+  "generatedAt": "2026-12-31T12:18:11.274Z",
+  "date": "2026-12-31",
   "package": {
     "name": "xactions",
     "version": "5.0.0"
   },
   "node": "v22.24.0",
-  "durationMs": 189759,
+  "durationMs": 188848,
   "ok": false,
   "summary": {
     "total": 13,
@@ -17,10 +17,7 @@
     "limited": 0,
     "skipped": 3
   },
-  "regressions": [
-    "edge-tools",
-    "edge-read"
-  ],
+  "regressions": [],
   "openRegressions": [
     "edge-tools",
     "edge-read"
@@ -32,7 +29,7 @@
       "feature": "Fresh GraphQL query IDs read from x.com's own bundles, so reads survive an ID rotation",
       "tier": "guest",
       "status": "fail",
-      "ms": 275,
+      "ms": 577,
       "detail": "x.com served a logged-out visitor its newer x-web client, which has no classic bundle to read query IDs from; the IDs pinned in endpoints.js stay in use",
       "lastPassedAt": null,
       "lastConclusive": "fail"
@@ -43,9 +40,9 @@
       "feature": "`xactions profile`, `x_get_profile`",
       "tier": "guest",
       "status": "pass",
-      "ms": 327,
-      "detail": "@NASA, 92,015,901 followers",
-      "lastPassedAt": "2026-12-30T11:52:19.214Z",
+      "ms": 539,
+      "detail": "@NASA, 92,014,861 followers",
+      "lastPassedAt": "2026-12-31T12:18:11.274Z",
       "lastConclusive": "pass"
     },
     {
@@ -54,9 +51,9 @@
       "feature": "`xactions tweets`, `analyze`, `brief`",
       "tier": "guest",
       "status": "pass",
-      "ms": 526,
+      "ms": 505,
       "detail": "5 posts from @NASA",
-      "lastPassedAt": "2026-12-30T11:52:19.214Z",
+      "lastPassedAt": "2026-12-31T12:18:11.274Z",
       "lastConclusive": "pass"
     },
     {
@@ -65,9 +62,9 @@
       "feature": "`xactions thread`",
       "tier": "guest",
       "status": "pass",
-      "ms": 682,
+      "ms": 1141,
       "detail": "1 post via the guest rails (TweetDetail needs a session)",
-      "lastPassedAt": "2026-12-30T11:52:19.214Z",
+      "lastPassedAt": "2026-12-31T12:18:11.274Z",
       "lastConclusive": "pass"
     },
     {
@@ -76,9 +73,9 @@
       "feature": "`xactions media`",
       "tier": "guest",
       "status": "pass",
-      "ms": 51,
+      "ms": 81,
       "detail": "3 media items via the timeline fallback (UserMedia needs a session)",
-      "lastPassedAt": "2026-12-30T11:52:19.214Z",
+      "lastPassedAt": "2026-12-31T12:18:11.274Z",
       "lastConclusive": "pass"
     },
     {
@@ -87,9 +84,9 @@
       "feature": "The `x-client-transaction-id` header every GraphQL call carries",
       "tier": "guest",
       "status": "pass",
-      "ms": 177,
+      "ms": 253,
       "detail": "Signed UserByScreenName accepted (keys from the pairs source)",
-      "lastPassedAt": "2026-12-30T11:52:19.214Z",
+      "lastPassedAt": "2026-12-31T12:18:11.274Z",
       "lastConclusive": "pass"
     },
     {
@@ -98,7 +95,7 @@
       "feature": "`https://xactions.app/mcp` lists its tools",
       "tier": "guest",
       "status": "fail",
-      "ms": 36,
+      "ms": 96,
       "detail": "HTTP 410 from https://xactions.app/mcp on initialize",
       "lastPassedAt": "2026-12-29T12:30:37.036Z",
       "lastConclusive": "fail"
@@ -109,7 +106,7 @@
       "feature": "`x_post` on `https://xactions.app/mcp`, no account and no payment",
       "tier": "guest",
       "status": "fail",
-      "ms": 43,
+      "ms": 76,
       "detail": "HTTP 410 from https://xactions.app/mcp on tools/call",
       "lastPassedAt": "2026-12-29T12:30:37.036Z",
       "lastConclusive": "fail"
@@ -120,7 +117,7 @@
       "feature": "`xactions hashtag`",
       "tier": "guest",
       "status": "fail",
-      "ms": 37780,
+      "ms": 37179,
       "detail": "The search page for #nasa rendered no posts",
       "lastPassedAt": null,
       "lastConclusive": "fail"
@@ -131,7 +128,7 @@
       "feature": "Browser scripts and `docs/agents/selectors.md`, on public pages",
       "tier": "guest",
       "status": "fail",
-      "ms": 34391,
+      "ms": 34377,
       "detail": "x.com served a logged-out visitor its newer x-web client, which has no data-testid attributes: 0/7 documented selectors match",
       "items": [
         {
@@ -222,7 +219,7 @@
     }
   ],
   "run": {
-    "url": "https://github.com/authrain-cloud-abdullahformuli/XActions/actions/runs/52744071687",
+    "url": "https://github.com/authrain-cloud-abdullahformuli/XActions/actions/runs/52963139856",
     "sha": "b2f134d2191cfee29ef61f35516bbc0ae0f592c8"
   }
 }

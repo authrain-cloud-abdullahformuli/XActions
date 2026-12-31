@@ -168,5 +168,21 @@
       "edge-tools",
       "edge-read"
     ]
+  },
+  {
+    "generatedAt": "2026-12-31T12:18:11.274Z",
+    "date": "2026-12-31",
+    "pass": 5,
+    "fail": 5,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "edge-tools",
+      "edge-read",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": []
   }
 ]
