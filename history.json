@@ -200,5 +200,21 @@
       "selectors"
     ],
     "regressions": []
+  },
+  {
+    "generatedAt": "2027-01-02T11:28:45.076Z",
+    "date": "2027-01-02",
+    "pass": 5,
+    "fail": 5,
+    "limited": 0,
+    "skipped": 3,
+    "failing": [
+      "query-ids",
+      "edge-tools",
+      "edge-read",
+      "hashtag",
+      "selectors"
+    ],
+    "regressions": []
   }
 ]
